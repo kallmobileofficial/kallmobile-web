@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Kall — Chat in private</title>
+    <meta name="description" content="Start with a username. Chat in private with Kall.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../home.css">
+    <link rel="stylesheet" href="./kall-app.css">
+    <link rel="icon" type="image/png" href="../favicon.png">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html#top" aria-label="Kall home"><img src="../kall-wordmark.png" alt="Kall"></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <div class="nav-links">
+                    <a href="../index.html#plans">Plans</a>
+                    <a href="../index.html#why-kall">Why Kall</a>
+                    <a href="../index.html#coverage">Coverage</a>
+                    <a href="../index.html#faq">Help</a>
+                    <a href="/about-us/">About Us</a>
+                    <a href="/dist/client/kall-app/index.html">Kall the App</a>
+                </div>
+                <div class="nav-actions">
+                    <a class="nav-sign-in" href="/sign-in/">Sign In</a>
+                    <a class="nav-cta" href="../index.html#plans">Join Kall</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-orbs" aria-hidden="true">
+                <span class="hero-orb hero-orb-pink"></span>
+                <span class="hero-orb hero-orb-orange"></span>
+                <span class="hero-orb hero-orb-blue"></span>
+                <span class="hero-orb hero-orb-purple"></span>
+                <span class="hero-orb hero-orb-yellow"></span>
+                <span class="hero-orb hero-orb-teal"></span>
+                <span class="hero-orb hero-orb-coral"></span>
+            </div>
+            <div class="hero-copy">
+                <h1 id="hero-title">Start with a username.<br>Chat in private.</h1>
+                <p>Send end-to-end encrypted messages from your browser and keep your personal number to yourself.</p>
+                <a class="button button-light" href="#early-access">Request early access</a>
+            </div>
+            <div class="hero-phone" aria-hidden="true">
+                <img class="hero-phone-photo" src="../hero-phone-premium.png" alt="" fetchpriority="high">
+            </div>
+        </section>
+
+        <section class="world-section" id="about" aria-labelledby="world-title">
+            <p class="eyebrow">A better way to connect</p>
+            <h2 class="display-heading" id="world-title">Conversations across<br>the world.</h2>
+            <div class="world-stage" aria-hidden="true">
+                <span class="floating-message message-fr">Bonjour,<br>mademoiselle !</span>
+                <div class="world-globe"><span></span></div>
+                <span class="floating-message message-es">¿Cómo va todo?</span>
+            </div>
+        </section>
+
+        <section class="features-section" id="features" aria-labelledby="features-title">
+            <div class="section-topline">
+                <h2 class="display-heading" id="features-title">A closer look at Kall.</h2>
+                <div class="carousel-controls">
+                    <button class="carousel-button" type="button" data-direction="previous" aria-label="Previous feature">‹</button>
+                    <button class="carousel-button" type="button" data-direction="next" aria-label="Next feature">›</button>
+                </div>
+            </div>
+            <div class="feature-track" role="region" aria-label="Kall features" tabindex="0">
+                <article class="feature-card feature-card-mint">
+                    <div class="feature-card-copy">
+                        <h3>A username is all you need to get started.</h3>
+                        <p>Sign up without an existing phone number or email address.</p>
+                    </div>
+                    <div class="username-demo phone-mockup" aria-hidden="true">
+                        <img class="phone-frame" src="../hero-phone.png" alt="" loading="lazy">
+                        <div class="phone-screen-overlay username-screen">
+                            <span>Username</span>
+                            <div>jordan<span class="cursor"></span></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="feature-card feature-card-purple">
+                    <div class="username-preview" aria-hidden="true">
+                        <strong>@alex.rivera</strong>
+                        <span>Share your username. Keep your number to yourself.</span>
+                    </div>
+                    <div class="feature-card-copy">
+                        <h3>Share your username. Keep your number to yourself.</h3>
+                        <p>Give someone a way to reach you without handing over your personal number.</p>
+                    </div>
+                </article>
+                <article class="feature-card feature-card-photo">
+                    <div class="mini-chat phone-mockup" aria-hidden="true">
+                        <img class="phone-frame" src="../hero-phone.png" alt="" loading="lazy">
+                        <div class="phone-screen-overlay mini-chat-screen">
+                            <span>Alex</span>
+                            <p>Coffee tomorrow?</p>
+                            <p>Yes, 10 works for me.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card-copy">
+                        <h3>Keep chatting in your browser.</h3>
+                        <p>Open Kall on your computer and pick up the conversation where you left off.</p>
+                    </div>
+                </article>
+                <article class="feature-card feature-card-forest">
+                    <div class="number-demo" aria-hidden="true">
+                        <span>Calling...</span>
+                        <strong>+1 (202) 555-0198</strong>
+                        <i>◉</i>
+                    </div>
+                    <div class="feature-card-copy">
+                        <h3>Get a number when you need one.</h3>
+                        <p>Add a U.S. number through Kall to call and text people outside the app.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="carry-section" aria-labelledby="carry-title">
+            <h2 class="display-heading" id="carry-title">Take your chats with you.</h2>
+            <p>See when your messages are read and restore your conversations when you switch computers.</p>
+            <div class="device-row" aria-hidden="true">
+                <div class="device device-phone phone-mockup">
+                    <img class="phone-frame" src="../hero-phone.png" alt="" loading="lazy">
+                    <div class="phone-screen-overlay device-phone-screen">
+                        <div class="device-chat">You made it!<br><span>Read 9:42</span></div>
+                    </div>
+                </div>
+                <div class="device device-laptop"><div class="laptop-chat">Your conversations, right where you left them.</div></div>
+            </div>
+        </section>
+
+        <section class="privacy-section" id="privacy" aria-labelledby="privacy-title">
+            <div class="privacy-copy">
+                <p class="eyebrow">Your conversations are yours</p>
+                <h2 class="display-heading" id="privacy-title">Private by design.</h2>
+                <p>Kall-to-Kall chats are end-to-end encrypted. Kall doesn’t sell your data or use your conversations to target ads.</p>
+            </div>
+            <div class="privacy-visual" aria-hidden="true">
+                <div class="privacy-scene">
+                    <span class="privacy-lock">⌑</span>
+                    <span class="privacy-message">Only you and the people you choose.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="early-access-section" id="early-access" aria-labelledby="early-access-title">
+            <h2 class="display-heading" id="early-access-title">Get early access to Kall.</h2>
+            <p>Leave your email and we’ll let you know when early access opens.</p>
+            <form class="early-access-form">
+                <label for="early-access-email">Email address</label>
+                <input id="early-access-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" disabled>
+                <button class="button button-dark" type="submit" disabled>Request early access</button>
+                <p class="form-note">Early access registration is not available yet. Check back soon.</p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand-block">
+                <a class="brand footer-brand" href="../index.html#top" aria-label="Kall home"><img src="../kall-wordmark.png" alt="Kall"></a>
+                <p>Built for better conversations.</p>
+            </div>
+            <div class="footer-links-group">
+                <h2>Explore</h2>
+                <a href="../index.html#plans">Plans</a>
+                <a href="../index.html#why-kall">Why Kall</a>
+                <a href="../index.html#coverage">Coverage</a>
+            </div>
+            <div class="footer-links-group">
+                <h2>Help</h2>
+                <a href="../index.html#faq">FAQs</a>
+                <a href="../index.html#faq">Support &amp; FAQs</a>
+                <a href="/sign-in/">Sign In</a>
+            </div>
+            <div class="footer-links-group">
+                <h2>Legal</h2>
+                <a href="/privacy-policy/">Privacy Policy</a>
+                <a href="/terms-of-service/">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Kall Mobile</span>
+            <span>Made for more meaningful connections.</span>
+        </div>
+        <div class="footer-balls" aria-hidden="true">
+            <span class="footer-ball footer-ball-pink footer-ball-medium"></span>
+            <span class="footer-ball footer-ball-orange footer-ball-large"></span>
+            <span class="footer-ball footer-ball-blue footer-ball-small"></span>
+            <span class="footer-ball footer-ball-purple footer-ball-large"></span>
+            <span class="footer-ball footer-ball-yellow footer-ball-medium"></span>
+            <span class="footer-ball footer-ball-teal footer-ball-large"></span>
+            <span class="footer-ball footer-ball-coral footer-ball-small"></span>
+            <span class="footer-ball footer-ball-orange footer-ball-medium"></span>
+            <span class="footer-ball footer-ball-blue footer-ball-large"></span>
+        </div>
+    </footer>
+    <script src="./kall-app.js" defer></script>
+</body>
+</html>

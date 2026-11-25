@@ -1,0 +1,267 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Kall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./home.css?v=continuous-pointer-glow-v1" />
+    <link rel="icon" type="image/png" href="./favicon.png?v=tab-k-mark-v3">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#top" aria-label="Kall home"><img src="./kall-wordmark.png" alt="Kall"></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <div class="nav-links">
+                    <a href="#plans">Plans</a>
+                    <a href="#why-kall">Why Kall</a>
+                    <a href="#coverage">Coverage</a>
+                    <a href="#faq">Help</a>
+                    <a href="/about-us/">About Us</a>
+                    <a href="/dist/client/kall-app/index.html">Kall the App</a>
+                </div>
+                <div class="nav-actions">
+                    <a class="nav-sign-in" href="/sign-in/">Sign In</a>
+                    <a class="nav-cta" href="#plans">Join Kall</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main class="site-main" id="top">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <h1 id="hero-title">Unlimited<br><span>$15/month.</span></h1>
+                <p class="hero-description">Switch in minutes. Keep your number. No long-term contracts.</p>
+                <div class="hero-actions">
+                    <a class="button button-dark" href="#plans">Find your plan</a>
+                    <a class="button button-light" href="#coverage">Check coverage</a>
+                </div>
+                <p class="hero-footnote">Terms and coverage vary.</p>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-sun"></div>
+                <div class="hero-signal hero-signal-one"></div>
+                <div class="hero-signal hero-signal-two"></div>
+                <img class="hero-phone-photo" src="./hero-phone.png?v=black-screen-phone" alt="" fetchpriority="high">
+                <span class="hero-phone-mark"></span>
+            </div>
+        </section>
+
+        <section class="plans-section section-shell" id="plans" aria-labelledby="plans-title">
+            <div class="plans-heading-row">
+                <div class="section-heading">
+                    <p class="eyebrow">Plans for your budget</p>
+                    <h2 id="plans-title">Pick a plan.<br><span>No surprises.</span></h2>
+                    <p>Three plan options. Rates and data allowances are being finalized; we won’t make up the details.</p>
+                </div>
+                <div class="billing-control">
+                    <span class="billing-label">Billing</span>
+                    <div class="billing-toggle" role="group" aria-label="Billing frequency">
+                        <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+                        <button type="button" data-billing="yearly" aria-pressed="false">Yearly</button>
+                    </div>
+                    <span class="billing-note" id="billing-note" aria-live="polite">All plan rates are TBD. Monthly and annual pricing will be announced soon.</span>
+                </div>
+            </div>
+            <div class="plan-grid">
+                <article class="plan-card" data-plan="essential">
+                    <div class="plan-card-top">
+                        <span class="plan-kicker">The essentials</span>
+                        <h3>Essential</h3>
+                        <p class="plan-summary">A simple place to start.</p>
+                    </div>
+                    <p class="plan-price"><span class="price-value" data-monthly="TBD" data-yearly="TBD">TBD</span><span class="price-period">/mo</span></p>
+                    <p class="plan-data"><span>Data allowance</span><strong>To be announced</strong></p>
+                    <ul class="plan-features">
+                        <li>Unlimited calls and texts</li>
+                        <li>Hotspot details to be announced</li>
+                        <li>eSIM activation on compatible devices</li>
+                    </ul>
+                    <a class="plan-link" href="/sign-up/">Choose Essential</a>
+                </article>
+                <article class="plan-card plan-card-featured" data-plan="unlimited">
+                    <span class="recommended-badge">Featured plan</span>
+                    <div class="plan-card-top">
+                        <span class="plan-kicker">Go further</span>
+                        <h3>Unlimited</h3>
+                        <p class="plan-summary">Room for all the everyday.</p>
+                    </div>
+                    <p class="plan-price"><span class="price-value" data-monthly="TBD" data-yearly="TBD">TBD</span><span class="price-period">/mo</span></p>
+                    <p class="plan-data"><span>Data allowance</span><strong>To be announced</strong></p>
+                    <ul class="plan-features">
+                        <li>Unlimited calls and texts</li>
+                        <li>Hotspot details to be announced</li>
+                        <li>eSIM activation on compatible devices</li>
+                    </ul>
+                    <a class="plan-link" href="/sign-up/">Choose Unlimited</a>
+                </article>
+                <article class="plan-card plan-card-max" data-plan="unlimited-max">
+                    <div class="plan-card-top">
+                        <span class="plan-kicker">More of everything</span>
+                        <h3>Unlimited Max</h3>
+                        <p class="plan-summary">Plan details coming soon.</p>
+                    </div>
+                    <p class="plan-price"><span class="price-value" data-monthly="TBD" data-yearly="TBD">TBD</span><span class="price-period">/mo</span></p>
+                    <p class="plan-data"><span>Data allowance</span><strong>To be announced</strong></p>
+                    <ul class="plan-features">
+                        <li>Features to be announced</li>
+                    </ul>
+                    <a class="plan-link" href="/sign-up/">Choose Unlimited Max</a>
+                </article>
+            </div>
+            <p class="pricing-disclaimer">Final plan pricing, data amounts, hotspot access, taxes, and terms will be shown before signup.</p>
+        </section>
+
+        <section class="benefits-section" id="why-kall" aria-labelledby="benefits-title">
+            <div class="section-shell benefits-inner">
+                <div class="section-heading">
+                    <p class="eyebrow">Wireless, rethought</p>
+                    <h2 id="benefits-title">The good stuff.<br><span>None of the nonsense.</span></h2>
+                </div>
+                <div class="benefit-grid">
+                    <article class="benefit-card">
+                        <span class="benefit-icon" aria-hidden="true">5G</span>
+                        <h3>Nationwide 5G</h3>
+                        <p>Stay connected with nationwide 5G coverage, where available.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <span class="benefit-icon" aria-hidden="true">$</span>
+                        <h3>No hidden fees</h3>
+                        <p>Know what you’re choosing, with straightforward pricing.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <span class="benefit-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                <rect x="4.5" y="15.5" width="2.5" height="4" rx="1" fill="currentColor"/>
+                                <rect x="8.5" y="12.5" width="2.5" height="7" rx="1" fill="currentColor"/>
+                                <rect x="12.5" y="9.5" width="2.5" height="10" rx="1" fill="currentColor"/>
+                                <rect x="16.5" y="6.5" width="2.5" height="13" rx="1" fill="currentColor"/>
+                            </svg>
+                        </span>
+                        <h3>Fast eSIM activation</h3>
+                        <p>Get started digitally on a compatible, unlocked device.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <span class="benefit-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                <path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h3v-6H4Zm16 0h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-3v-6h2Zm-3 7c-.8 1.3-2.1 2-4 2h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <h3>Real human support</h3>
+                        <p>When you need a hand, get help from a real person.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="coverage-section" id="coverage" aria-labelledby="coverage-title">
+            <div class="coverage-copy">
+                <p class="eyebrow">Coverage check</p>
+                <h2 id="coverage-title">Strong signal<br><span>wherever you go.</span></h2>
+                <p>From city streets to weekend escapes, Kall keeps you connected on a network covering 99% of Americans.</p>
+                <form class="coverage-form" id="coverage-form" novalidate>
+                    <div class="zip-form-row">
+                        <label class="sr-only" for="zip-code">Enter ZIP code</label>
+                        <input id="zip-code" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="Enter ZIP code" required>
+                        <button type="submit">Check</button>
+                    </div>
+                    <p class="coverage-feedback" id="coverage-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="coverage-radar" aria-hidden="true">
+                <span class="radar-ring radar-ring-one"></span>
+                <span class="radar-ring radar-ring-two"></span>
+                <span class="radar-ring radar-ring-three"></span>
+                <span class="radar-center"><i></i></span>
+                <span class="radar-label radar-label-left">5G</span>
+                <span class="radar-label radar-label-right">5G+</span>
+            </div>
+        </section>
+
+        <section class="faq-section" id="faq" aria-labelledby="faq-title">
+            <div class="section-shell faq-inner">
+                <div class="section-heading">
+                    <p class="eyebrow">The quick answers</p>
+                    <h2 id="faq-title" aria-label="Any questions?">Any questions<span class="faq-question-marks" data-question-marks aria-hidden="true">?</span></h2>
+                </div>
+                <div class="faq-list">
+                    <details>
+                        <summary>Can I keep my current number?</summary>
+                        <p>Yes, you can request to transfer your existing number when you join. Keep your current service active until the transfer is complete.</p>
+                    </details>
+                    <details>
+                        <summary>Where is Kall coverage available?</summary>
+                        <p>Kall offers nationwide 5G coverage, but service depends on your location, device, and local conditions. The ZIP checker on this preview is a demo and does not return live results.</p>
+                    </details>
+                    <details>
+                        <summary>Are there contracts?</summary>
+                        <p>No long-term contracts. Final plan terms will be available before signup.</p>
+                    </details>
+                    <details>
+                        <summary>Are there hidden fees?</summary>
+                        <p>Kall is designed around straightforward pricing. Any applicable taxes or charges should be clearly shown before you complete signup.</p>
+                    </details>
+                    <details>
+                        <summary>Will my phone work with Kall?</summary>
+                        <p>Your phone must be unlocked and compatible with the Kall network. eSIM also requires a device that supports eSIM; check compatibility before switching.</p>
+                    </details>
+                    <details>
+                        <summary>How do I activate service?</summary>
+                        <p>Compatible devices can activate with eSIM. Exact activation steps and support options will be shared before launch.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta" aria-labelledby="final-cta-title">
+            <div class="final-cta-inner">
+                <p class="eyebrow">Ready when you are</p>
+                <h2 id="final-cta-title">Kall it a better<br>connection.</h2>
+                <p>Nationwide 5G with simple pricing, no hidden fees, and no traditional carrier nonsense.</p>
+                <a class="button button-lime" href="#plans">Get started</a>
+            </div>
+            <div class="final-cta-mark" aria-hidden="true">K.</div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand-block">
+                <a class="brand footer-brand" href="#top" aria-label="Kall home"><img src="./kall-wordmark.png" alt="Kall"></a>
+                <p>Built for better conversations.</p>
+            </div>
+            <div class="footer-links-group">
+                <h2>Explore</h2>
+                <a href="#plans">Plans</a>
+                <a href="#why-kall">Why Kall</a>
+                <a href="#coverage">Coverage</a>
+            </div>
+            <div class="footer-links-group">
+                <h2>Help</h2>
+                <a href="#faq">FAQs</a>
+                <a href="#faq">Support &amp; FAQs</a>
+                <a href="/sign-in/">Sign In</a>
+            </div>
+            <div class="footer-links-group">
+                <h2>Legal</h2>
+                <a href="/privacy-policy/">Privacy Policy</a>
+                <a href="/terms-of-service/">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Kall Mobile</span>
+            <span>Made for more meaningful connections.</span>
+        </div>
+    </footer>
+    <script src="./home.js?v=continuous-pointer-glow-v1" defer></script>
+</body>
+</html>
