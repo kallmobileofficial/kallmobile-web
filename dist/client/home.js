@@ -52,15 +52,17 @@ const bindPointerGlow = (elements) => {
     };
 
     document.addEventListener("pointermove", (event) => {
-        const bounds = glowSections.map((element) => element.getBoundingClientRect());
-        const left = Math.min(...bounds.map((rect) => rect.left));
-        const right = Math.max(...bounds.map((rect) => rect.right));
-        const top = Math.min(...bounds.map((rect) => rect.top));
-        const bottom = Math.max(...bounds.map((rect) => rect.bottom));
-        const isWithinGlowArea = event.clientX >= left
-            && event.clientX <= right
-            && event.clientY >= top
-            && event.clientY <= bottom;
+        const isWithinGlowArea = glowSections.some((element) => {
+            const bounds = element.getBoundingClientRect();
+            const sideBleed = element.matches(".plans-section")
+                ? Math.max(0, (window.innerWidth - bounds.width) / 2)
+                : 0;
+
+            return event.clientX >= bounds.left - sideBleed
+                && event.clientX <= bounds.right + sideBleed
+                && event.clientY >= bounds.top
+                && event.clientY <= bounds.bottom;
+        });
 
         setGlowActive(isWithinGlowArea);
 
