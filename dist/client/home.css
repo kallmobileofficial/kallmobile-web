@@ -186,7 +186,7 @@ summary:focus-visible {
     isolation: isolate;
     display: grid;
     width: min(calc(100% - 3rem), var(--content-width));
-    height: calc(100svh - 7.75rem);
+    height: calc(100svh - 7.2rem);
     min-height: 0;
     grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.95fr);
     align-items: center;
@@ -766,7 +766,7 @@ summary:focus-visible {
 }
 
 .benefit-card {
-    min-height: 14rem;
+    min-height: 12.5rem;
     padding: 1.4rem;
     border-radius: 1rem;
     background: var(--ink-soft);
@@ -774,24 +774,26 @@ summary:focus-visible {
 
 .benefit-icon {
     display: grid;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
     place-items: center;
-    border-radius: 50%;
-    background: var(--lime);
-    color: var(--ink);
-    font-size: 1.2rem;
-    font-weight: 800;
+    border: 0;
+    border-radius: 1.15rem;
+    background: transparent;
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
 }
 
 .benefit-icon svg {
     display: block;
-    width: 1.35rem;
-    height: 1.35rem;
+    width: 2rem;
+    height: 2rem;
 }
 
 .benefit-card h3 {
-    margin: 2rem 0 0.5rem;
+    margin: 1rem 0 0.5rem;
     font-size: 1.1rem;
     letter-spacing: -0.03em;
 }
@@ -1030,14 +1032,17 @@ summary:focus-visible {
     top: 50%;
     right: 1.25rem;
     color: var(--ink);
-    content: "+";
-    font-size: 1.5rem;
-    font-weight: 400;
-    transform: translateY(-50%);
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    content: "";
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 180ms ease;
 }
 
 .faq-list details[open] summary::after {
-    content: "−";
+    transform: translateY(-30%) rotate(225deg);
 }
 
 .faq-list details p {
@@ -1101,6 +1106,10 @@ summary:focus-visible {
     line-height: 0.8;
 }
 
+.final-cta-mark .watermark-dot {
+    visibility: hidden;
+}
+
 .site-footer {
     background: var(--ink);
     color: var(--white);
@@ -1144,11 +1153,12 @@ summary:focus-visible {
 }
 
 .footer-links-group h2 {
-    margin: 0 0 0.35rem;
-    color: #a8aa9f;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    margin: 0 0 0.5rem;
+    color: #d4d3ca;
+    font-size: 0.82rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    text-transform: none;
 }
 
 .footer-links-group a {
@@ -1156,7 +1166,17 @@ summary:focus-visible {
     width: fit-content;
     color: var(--white);
     font-size: 0.84rem;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.22em;
+    transition: color 160ms ease, text-decoration-color 160ms ease, transform 160ms ease;
+}
+
+.footer-links-group a:hover,
+.footer-links-group a:focus-visible {
+    color: var(--white);
+    text-decoration-color: currentColor;
+    transform: translateX(3px);
 }
 
 .footer-social a.social-link {
@@ -1165,9 +1185,9 @@ summary:focus-visible {
     height: 2.75rem;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgb(255 255 255 / 24%);
     border-radius: 50%;
-    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+    border: 0;
+    transition: background-color 150ms ease, transform 150ms ease;
 }
 
 .social-link svg {
@@ -1177,7 +1197,6 @@ summary:focus-visible {
 
 .footer-social a.social-link:hover {
     transform: translateY(-1px);
-    border-color: rgb(255 255 255 / 55%);
     background: rgb(255 255 255 / 8%);
 }
 
