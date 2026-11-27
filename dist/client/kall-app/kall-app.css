@@ -482,6 +482,23 @@ input:focus-visible,
     font-size: clamp(2.9rem, 5vw, 4.8rem);
 }
 
+.features-section .section-topline {
+    position: relative;
+}
+
+.availability-note {
+    position: absolute;
+    display: block;
+    color: var(--muted);
+    font-size: 0.68rem;
+    line-height: 1.2;
+}
+
+.features-section .availability-note {
+    bottom: -1.45rem;
+    left: 0;
+}
+
 .carousel-controls {
     display: flex;
     flex-shrink: 0;

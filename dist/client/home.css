@@ -758,6 +758,24 @@ summary:focus-visible {
     color: var(--lime);
 }
 
+.benefits-inner .section-heading {
+    position: relative;
+}
+
+.availability-note {
+    position: absolute;
+    display: block;
+    color: var(--muted);
+    font-size: 0.68rem;
+    line-height: 1.2;
+}
+
+.benefits-inner .availability-note {
+    bottom: -1.45rem;
+    left: 0;
+    color: #c3c5bb;
+}
+
 .benefit-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
