@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Get in touch with Kall about the Kall App or Kall Mobile.">
+    <title>Contact us | Kall</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&amp;display=swap">
+    <link rel="stylesheet" href="../brand-orbs.css?v=1">
+    <link rel="stylesheet" href="../home.css?v=mobile-first-navigation">
+    <link rel="stylesheet" href="./contact.css?v=contact-orbs">
+    <script src="./contact.js?v=direct-send" defer></script>
+    <script src="../home.js?v=account-preview" defer></script>
+    <script src="../vercel-insights.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html" aria-label="Kall home"><img src="../kall-wordmark.png" alt="Kall"></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <div class="nav-links">
+                    <a href="../index.html">Kall Mobile</a>
+                    <a href="../kall-app/">Kall the App</a>
+                    <a href="../legal/">Legal</a>
+                </div>
+                <div class="nav-actions">
+                    <a class="nav-sign-in" href="../sign-in/">Sign In</a>
+                    <a class="nav-cta" href="../sign-up/">Join Kall</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main class="contact-layout">
+        <div class="contact-intro">
+            <div class="contact-orbs" aria-hidden="true">
+                <span class="contact-orb contact-orb-blue"></span>
+                <span class="contact-orb contact-orb-lavender"></span>
+                <span class="contact-orb contact-orb-peach"></span>
+            </div>
+            <h1>Contact us</h1>
+            <p>Questions about Kall App or Kall Mobile? We’re here to help.</p>
+        </div>
+        <section class="contact-panel" aria-label="Send a message">
+            <form class="contact-form" action="../api/contact" method="post">
+                <div class="contact-field">
+                    <label for="contact-email">Your email</label>
+                    <input id="contact-email" type="email" autocomplete="email" maxlength="254" required>
+                </div>
+                <div class="contact-field">
+                    <label for="contact-topic">Topic</label>
+                    <select id="contact-topic" required>
+                        <option value="" selected disabled>Choose a topic</option>
+                        <option>Kall App</option>
+                        <option>Kall Mobile</option>
+                        <option>Something else</option>
+                    </select>
+                </div>
+                <div class="contact-field contact-field-message">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" rows="4" maxlength="1200" required placeholder="How can we help?"></textarea>
+                </div>
+                <div class="contact-form-actions">
+                    <button class="button" type="submit" disabled>Send message</button>
+                    <p id="contact-form-status" role="status"></p>
+                </div>
+                <noscript><p>Use the email address on this page to contact Kall directly.</p></noscript>
+            </form>
+        </section>
+        <div class="contact-links">
+            <div>
+                <h2>Email us</h2>
+                <a href="mailto:support@kallmobile.com">support@kallmobile.com</a>
+            </div>
+            <div>
+                <h2>Common questions</h2>
+                <a href="../preview-help/">Visit the help center</a>
+            </div>
+        </div>
+    </main>
+    <footer class="contact-footer"><small>© 2026 Kall</small></footer>
+</body>
+</html>

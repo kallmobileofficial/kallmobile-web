@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Sign in | Kall</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../brand-orbs.css?v=account-orbs">
+    <link rel="stylesheet" href="../home.css?v=mobile-first-navigation">
+    <link rel="stylesheet" href="../account-preview.css?v=notify-slow-slide">
+    <script src="../account-preview.js?v=signup-confirmation" defer></script>
+    <script src="../home.js?v=account-preview" defer></script>
+    <script src="../vercel-insights.js" defer></script>
+</head>
+<body class="account-construction">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html" aria-label="Kall home" data-account-back><img src="../kall-wordmark.png" alt="Kall"></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <div class="nav-links">
+                    <a href="../index.html">Kall Mobile</a>
+                    <a href="../kall-app/">Kall the App</a>
+                    <a href="../legal/">Legal</a>
+                </div>
+                <div class="nav-actions">
+                    <a class="nav-sign-in" href="../sign-in/">Sign In</a>
+                    <a class="nav-cta" href="../sign-up/">Join Kall</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main class="account-shell" data-account-preview>
+        <section class="account-panel" aria-labelledby="account-title">
+            <div class="account-orbs" aria-hidden="true">
+                <span class="account-orb account-orb-blue"></span>
+                <span class="account-orb account-orb-lavender"></span>
+                <span class="account-orb account-orb-peach"></span>
+            </div>
+            <h1 id="account-title">Under construction.</h1>
+            <p class="account-note">We’re still working on this page. Leave your email for launch updates from Kall.</p>
+            <div class="account-plan" data-account-plan hidden>
+                <div><strong data-plan-name></strong><span data-plan-billing></span></div>
+            </div>
+            <form class="account-updates" action="../api/launch-signup" method="post" data-signup-source="sign-in">
+                <label class="sr-only" for="launch-email">Email address</label>
+                <div class="account-email-row">
+                    <input id="launch-email" type="email" autocomplete="email" maxlength="254" placeholder="Email address" required>
+                    <button class="button" type="submit" disabled>
+                        <span class="account-notify-track">
+                            Notify me
+                            <svg class="account-notify-arrow" viewBox="0 0 17 15" fill="none" aria-hidden="true" focusable="false">
+                                <path d="M2 7.5h13m-5.25-5.25L15 7.5l-5.25 5.25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                <p class="account-updates-status" role="status"></p>
+                <noscript><p>Enable JavaScript to sign up for a launch update.</p></noscript>
+            </form>
+            <a class="account-return" href="../index.html" data-account-return>Back to Kall</a>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,233 @@
+.account-construction {
+    min-height: 100svh;
+}
+
+.account-header,
+.account-shell {
+    width: min(calc(100% - 3rem), var(--content-width));
+    margin-inline: auto;
+}
+
+.account-header {
+    display: flex;
+    min-height: 5.5rem;
+    align-items: center;
+}
+
+.account-header img {
+    display: block;
+    width: 3.35rem;
+}
+
+.account-shell {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding-block: clamp(1.25rem, 4svh, 3rem) clamp(3rem, 8svh, 6rem);
+    text-align: center;
+}
+
+.account-panel {
+    width: min(100%, 57rem);
+}
+
+.account-orbs {
+    position: relative;
+    width: min(80%, 19rem);
+    aspect-ratio: 2 / 1;
+    margin: 0 auto clamp(1.4rem, 4vw, 2rem);
+}
+
+.account-orb {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.account-orb-blue {
+    --story-color: var(--blue);
+    --hop-height: -0.9rem;
+    --hop-delay: 0s;
+    top: 18%;
+    left: 3%;
+    width: 43%;
+}
+
+.account-orb-lavender {
+    --story-color: var(--purple);
+    --hop-height: -1.1rem;
+    --hop-delay: 0.35s;
+    top: 0;
+    left: 35%;
+    width: 42%;
+}
+
+.account-orb-peach {
+    --story-color: var(--orange);
+    --hop-height: -0.75rem;
+    --hop-delay: 0.7s;
+    top: 35%;
+    right: 7%;
+    width: 31%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .account-orb {
+        animation: account-orb-hop 4.5s ease-in-out var(--hop-delay) infinite;
+    }
+}
+
+@keyframes account-orb-hop {
+    0%, 32%, 100% { transform: none; }
+
+    5% {
+        transform: translateY(0.12rem) scale(1.03, 0.96);
+        animation-timing-function: ease-out;
+    }
+
+    16% {
+        transform: translateY(var(--hop-height));
+        animation-timing-function: ease-in;
+    }
+
+    26% { transform: translateY(0.12rem) scale(1.03, 0.96); }
+}
+
+.account-panel h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.075em;
+    line-height: 0.98;
+    text-wrap: balance;
+}
+
+.account-note {
+    max-width: 39ch;
+    margin: 1.15rem auto 1.65rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.account-plan {
+    width: fit-content;
+    margin: 0 auto 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--white);
+    font-size: 0.9rem;
+}
+
+.account-plan span {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--muted);
+}
+
+.account-updates {
+    max-width: 27rem;
+    margin: 0 auto 1.35rem;
+}
+
+.account-email-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem;
+    padding: 0.25rem;
+    border: 1px solid #cbd4cc;
+    border-radius: 999px;
+    background: var(--white);
+}
+
+.account-email-row input {
+    min-width: 0;
+    padding-inline: 0.8rem 0.2rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+}
+
+.account-email-row input:focus {
+    outline: none;
+}
+
+.account-email-row:has(input:focus-visible) {
+    border-color: var(--muted);
+}
+
+.account-email-row button {
+    overflow: hidden;
+    min-height: 2.75rem;
+    padding: 0;
+    background: var(--brand-charcoal);
+    color: var(--white);
+    cursor: pointer;
+}
+
+.account-email-row button:hover {
+    transform: none;
+}
+
+.account-notify-track {
+    position: relative;
+    display: block;
+    padding: 0.55rem 1.2rem;
+    white-space: nowrap;
+    transition: transform 460ms cubic-bezier(0.25, 0.65, 0.35, 1);
+}
+
+.account-notify-arrow {
+    position: absolute;
+    top: 50%;
+    left: -50%;
+    width: 1.2rem;
+    height: auto;
+    transform: translate(-50%, -50%);
+}
+
+@media (hover: hover) {
+    .account-email-row button:hover:enabled .account-notify-track {
+        transform: translateX(100%);
+    }
+}
+
+.account-email-row button:disabled {
+    opacity: 0.65;
+    cursor: default;
+    transform: none;
+}
+
+.account-updates-status {
+    margin: 0.65rem 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.account-updates-status:empty {
+    margin: 0;
+}
+
+.account-return {
+    display: inline-block;
+    padding-block: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration-color: var(--teal);
+    text-underline-offset: 0.22em;
+}
+
+@media (max-width: 640px) {
+    .account-header,
+    .account-shell {
+        width: calc(100% - 2rem);
+    }
+
+    .account-header {
+        min-height: 4.5rem;
+    }
+}

@@ -24,19 +24,6 @@ if (menuButton && mainNav) {
     });
 }
 
-const hero = document.querySelector(".hero");
-const heroPrimaryButton = hero?.querySelector(".button-dark");
-
-if (hero && heroPrimaryButton) {
-    heroPrimaryButton.addEventListener("mouseenter", () => {
-        hero.classList.add("is-dark");
-    });
-
-    heroPrimaryButton.addEventListener("mouseleave", () => {
-        hero.classList.remove("is-dark");
-    });
-}
-
 const bindPointerGlow = (elements) => {
     const glowSections = elements.filter((element) => element instanceof HTMLElement);
 
@@ -80,7 +67,7 @@ const bindPointerGlow = (elements) => {
     window.addEventListener("blur", () => setGlowActive(false));
 };
 
-bindPointerGlow([hero, document.querySelector(".plans-section")]);
+bindPointerGlow([document.querySelector(".plans-section")]);
 
 const faqQuestionMarks = document.querySelector("[data-question-marks]");
 const faqTitle = document.querySelector("#faq-title");
@@ -161,15 +148,19 @@ billingButtons.forEach((button) => {
         planCards.forEach((card) => {
             const price = card.querySelector(".price-value");
             const period = card.querySelector(".price-period");
+            const planLink = card.querySelector(".plan-link");
 
             price.textContent = price.dataset[billing];
             period.textContent = billing === "yearly" ? "/yr" : "/mo";
+            const signupUrl = new URL(planLink.href);
+            signupUrl.searchParams.set("billing", billing);
+            planLink.href = signupUrl.href;
         });
 
         if (billingNote) {
             billingNote.textContent = billing === "yearly"
                 ? "Annual rates have not been provided yet; prices are marked TBD."
-                : "All plan rates are TBD. Monthly and annual pricing will be announced soon.";
+                : "Unlimited is $15/month. Other rates are pending.";
         }
     });
 });

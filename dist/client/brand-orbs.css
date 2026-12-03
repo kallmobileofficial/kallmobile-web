@@ -1,0 +1,107 @@
+:root {
+    --ink: #122a28;
+    --muted: #51645f;
+    --paper: #faf9f5;
+    --mint: #e6f3eb;
+    --pale: #dcebe3;
+    --pink: #f278ae;
+    --orange: #ffae68;
+    --blue: #73bef4;
+    --purple: #b47fe5;
+    --yellow: #ffcd64;
+    --teal: #5bcab9;
+    --coral: #ed6c7a;
+    --line: #e9e7df;
+}
+
+.hero-orbs::before {
+    position: absolute;
+    z-index: 0;
+    inset: -2rem;
+    background:
+        radial-gradient(ellipse at 13% 22%, color-mix(in srgb, var(--pink) 25%, transparent), transparent 24%),
+        radial-gradient(ellipse at 31% 83%, color-mix(in srgb, var(--orange) 22%, transparent), transparent 25%),
+        radial-gradient(ellipse at 78% 25%, color-mix(in srgb, var(--blue) 23%, transparent), transparent 26%),
+        radial-gradient(ellipse at 88% 78%, color-mix(in srgb, var(--purple) 21%, transparent), transparent 23%);
+    filter: blur(40px);
+    content: "";
+}
+
+.hero-orbs {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.hero-orb {
+    position: absolute;
+    width: clamp(5rem, 8vw, 8rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(12px);
+    opacity: 0.78;
+    transform: translate3d(var(--drift-x, 0px), var(--drift-y, 0px), 0);
+    transition: transform 4.2s ease-in-out;
+    will-change: transform;
+}
+
+.hero-orb-pink {
+    top: 22%;
+    left: 9%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--pink) 80%, transparent), color-mix(in srgb, var(--pink) 18%, transparent) 72%, transparent);
+}
+
+.hero-orb-orange {
+    top: 78%;
+    left: 22%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--orange) 82%, transparent), color-mix(in srgb, var(--orange) 18%, transparent) 72%, transparent);
+}
+
+.hero-orb-blue {
+    top: 15%;
+    left: 34%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--blue) 82%, transparent), color-mix(in srgb, var(--blue) 18%, transparent) 72%, transparent);
+}
+
+.hero-orb-purple {
+    top: 83%;
+    left: 55%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--purple) 78%, transparent), color-mix(in srgb, var(--purple) 18%, transparent) 72%, transparent);
+}
+
+.hero-orb-yellow {
+    top: 17%;
+    left: 72%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--yellow) 82%, transparent), color-mix(in srgb, var(--yellow) 18%, transparent) 72%, transparent);
+}
+
+.hero-orb-teal {
+    top: 40%;
+    left: 88%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--teal) 82%, transparent), color-mix(in srgb, var(--teal) 18%, transparent) 72%, transparent);
+}
+
+.hero-orb-coral {
+    top: 82%;
+    left: 93%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--coral) 78%, transparent), color-mix(in srgb, var(--coral) 18%, transparent) 72%, transparent);
+}
+
+.story-visual::before,
+.account-orb,
+.encryption-phone::before,
+.mobile-home .plan-card::before,
+.mobile-home .mobile-story-orb {
+    background: radial-gradient(circle at 35% 32%, var(--story-color), color-mix(in srgb, var(--story-color) 12%, transparent) 68%, transparent 72%);
+    filter: blur(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-orb {
+        transition: none;
+        transform: none !important;
+    }
+}

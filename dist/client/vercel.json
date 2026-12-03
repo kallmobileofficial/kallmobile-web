@@ -3,12 +3,16 @@
   "headers": [
     {
       "source": "/kall-email-header-v1.png",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
+  ],
+  "rewrites": [
+    { "source": "/preview-plans/", "destination": "/under-construction/index.html" },
+    { "source": "/preview-coverage/", "destination": "/under-construction/index.html" },
+    { "source": "/preview-why-kall/", "destination": "/under-construction/index.html" },
+    { "source": "/preview-help/", "destination": "/under-construction/index.html" },
+    { "source": "/preview-about/", "destination": "/under-construction/index.html" },
+    { "source": "/preview-careers/", "destination": "/under-construction/index.html" },
+    { "source": "/preview-activate/", "destination": "/sign-up/index.html" }
   ]
 }

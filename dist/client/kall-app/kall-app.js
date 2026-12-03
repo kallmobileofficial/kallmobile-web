@@ -23,14 +23,332 @@ if (menuButton && appNav) {
         }
     });
 }
-const heroOrbs = Array.from(document.querySelectorAll(".hero-orb"));
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const orbTimers = new Map();
+
+const encryptionDemo = document.querySelector(".encryption-demo");
+
+if (encryptionDemo) {
+    const ticker = encryptionDemo.querySelector(".encryption-ticker");
+    const definitions = ticker.querySelector("defs");
+    const sender = encryptionDemo.querySelector(".encryption-phone");
+    const readable = ticker.querySelector(".encryption-readable");
+    const scrambled = ticker.querySelector(".encryption-scrambled");
+    const regions = ticker.querySelectorAll("clipPath rect");
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    const previewDuration = 1500;
+    const arrivalDuration = 1800;
+    const speed = 0.078;
+
+    const streamCurve = document.createElementNS(svgNamespace, "path");
+    streamCurve.id = "encryption-stream";
+    definitions.append(streamCurve);
+
+    const messageLines = ["Kall-to-Kall", "messages are", "end-to-end", "encrypted."];
+    const hexadecimal = "a6f92d03c5e7b148";
+    const characters = messageLines.flatMap((text, line) => (
+        Array.from(text, (character, column) => ({
+            character,
+            line,
+            wordBreakAfter: column === text.length - 1 && line < messageLines.length - 1,
+        }))
+    )).map(({ character, line, wordBreakAfter }, index) => {
+        const curve = document.createElementNS(svgNamespace, "path");
+        curve.id = `encryption-character-${index}`;
+        curve.setAttribute("d", "M 0 0 H 1000");
+        definitions.append(curve);
+
+        const label = document.createElementNS(svgNamespace, "text");
+        const textPath = document.createElementNS(svgNamespace, "textPath");
+        label.setAttribute("lengthAdjust", "spacingAndGlyphs");
+        textPath.setAttribute("href", `#${curve.id}`);
+        textPath.textContent = character === " " ? "\u00a0" : character;
+        label.append(textPath);
+        readable.append(label);
+        return { curve, label, character, line, wordBreakAfter, y: 0, distance: 0, length: 0, delay: 0, arrival: 0 };
+    });
+    const departureOrder = [...characters].reverse();
+    const exitSlot = departureOrder[0];
+    let cipherLabels = [];
+
+    let senderStages = [];
+    let receiverStages = [];
+    let exitRight = 0;
+    let entryLeft = 0;
+    let streamPitch = 0;
+    let streamStart = 0;
+    let streamTimingRun = 0;
+    let streamPathRun = 0;
+    let firstWholeGlyph = 0;
+    let lastWholeGlyph = 0;
+    let cipherWidth = 0;
+    let streamLeft = 0;
+    let streamGap = 0;
+    let elapsed = 0;
+    let cycleDuration = 0;
+    let previousFrame;
+    let frame;
+    let visible = false;
+    let hasStarted = false;
+
+    const getStage = (travelTime, timing) => {
+        const next = departureOrder.findIndex(glyph => glyph[timing] > travelTime);
+        const index = next < 0 ? characters.length - 1 : Math.max(0, next - 1);
+        const time = departureOrder[index][timing];
+        const progress = next > 0 ? (travelTime - time) / (departureOrder[next][timing] - time) : 0;
+        return { index, progress };
+    };
+
+    const positionText = () => {
+        const travelTime = elapsed - previewDuration;
+        const departure = getStage(travelTime, "delay");
+        const arrivalStage = getStage(travelTime, "arrival");
+
+        for (const [index, glyph] of characters.entries()) {
+            const { label, distance, delay, arrival, length } = glyph;
+            const offset = Math.min(distance, Math.max(0, (travelTime - delay) * speed));
+            const onSender = travelTime < delay;
+            const onReceiver = travelTime >= arrival;
+            let x = 0;
+            let y = 0;
+            let hideDuringWrap = false;
+
+            if (onSender || onReceiver) {
+                const stages = onSender ? senderStages : receiverStages;
+                const { index: stage, progress } = onSender ? departure : arrivalStage;
+                const slot = stages[stage][index];
+                const next = stages[stage + 1]?.[index] ?? slot;
+                const changesLine = slot.y !== next.y;
+                // Reveal the glyph in its new slot on the next step, without drawing a return path.
+                hideDuringWrap = changesLine && progress > 0;
+                const column = changesLine ? slot.x : slot.x + (next.x - slot.x) * progress;
+                x = column - (onSender ? exitRight - length / 2 : entryLeft + length / 2);
+                y = slot.y - (onSender ? exitSlot.y : characters[0].y);
+            }
+
+            label.setAttribute("opacity", hideDuringWrap ? 0 : 1);
+            label.setAttribute("transform", `translate(${x} ${y})`);
+            label.firstElementChild.setAttribute("startOffset", offset);
+        }
+
+        const linearOffset = travelTime * speed;
+        const progress = Math.max(0, Math.min(1, (linearOffset - streamStart) / streamTimingRun));
+        // Ease the whole stream on a single clock so the distance between letters stays fixed.
+        const easedProgress = progress + 0.16 * progress * (1 - progress);
+        const streamOffset = linearOffset - streamTimingRun * progress + streamPathRun * easedProgress;
+        for (const [index, label] of cipherLabels.entries()) {
+            const offset = streamOffset - index * streamPitch;
+            const isVisible = offset >= firstWholeGlyph && offset <= lastWholeGlyph;
+            label.setAttribute("opacity", isVisible ? 1 : 0);
+            if (!isVisible) continue;
+
+            // Move whole glyphs along the curve so a bend cannot clip their outlines.
+            const midpoint = offset + cipherWidth / 2;
+            const point = streamCurve.getPointAtLength(midpoint);
+            const ahead = streamCurve.getPointAtLength(midpoint + 1);
+            const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
+            const blue = Math.max(0, Math.min(100, (point.x - streamLeft) / streamGap * 100));
+            label.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${angle})`);
+            label.style.fill = `color-mix(in srgb, var(--orange), var(--blue) ${blue}%)`;
+        }
+    };
+
+    const moveText = (now) => {
+        if (previousFrame !== undefined) elapsed = (elapsed + now - previousFrame) % cycleDuration;
+        previousFrame = now;
+        positionText();
+        frame = requestAnimationFrame(moveText);
+    };
+
+    const syncPlayback = () => {
+        cancelAnimationFrame(frame);
+        previousFrame = undefined;
+        if (visible && cycleDuration && !reducedMotion.matches) {
+            frame = requestAnimationFrame(moveText);
+        }
+    };
+
+    const layout = () => {
+        const { width, height } = ticker.getBoundingClientRect();
+        if (!width || !height) return;
+        ticker.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+        const phoneWidth = sender.getBoundingClientRect().width;
+        const center = width / 2;
+        const leftCenter = phoneWidth / 2;
+        const leftEdge = phoneWidth * 0.85;
+        const rightEdge = width - leftEdge;
+        streamLeft = leftEdge;
+        streamGap = rightEdge - leftEdge;
+        const bend = (center - leftEdge) * 0.56;
+        const lineHeight = Math.min(23, height * 0.072);
+
+        [[0, leftEdge], [rightEdge, width], [leftEdge, rightEdge]].forEach(([start, end], index) => {
+            regions[index].setAttribute("x", start);
+            regions[index].setAttribute("width", end - start);
+            regions[index].setAttribute("height", height);
+        });
+
+        const letterGap = -0.22;
+        const wrapGap = lineHeight * 0.065;
+        for (const glyph of characters) {
+            const { label } = glyph;
+            label.removeAttribute("textLength");
+            glyph.length = label.getComputedTextLength();
+        }
+        // A line break already separates words. Reserve a space when they share a row.
+        const wordGap = characters.find(glyph => glyph.character === " ").length;
+
+        const lineStarts = [];
+        const lineEnds = [];
+        for (let line = 0; line <= exitSlot.line; line += 1) {
+            const lineCharacters = characters.filter(glyph => glyph.line === line);
+            const space = (lineCharacters.length - 1) * letterGap;
+            const totalLength = lineCharacters.reduce((sum, glyph) => sum + glyph.length, 0);
+            const scale = Math.min(1, (phoneWidth * 0.64 - space) / totalLength);
+            let x = leftCenter - (totalLength * scale + space) / 2;
+            lineStarts.push(x);
+            for (const glyph of lineCharacters) {
+                glyph.length *= scale;
+                glyph.y = height * 0.46 + line * lineHeight;
+                x += glyph.length + letterGap;
+            }
+            lineEnds.push(x - letterGap);
+        }
+
+        exitRight = lineEnds[exitSlot.line];
+        senderStages = departureOrder.map((_, stage) => {
+            const rowEnds = [...lineEnds];
+            return characters.slice(0, characters.length - stage).reduceRight((slots, glyph, index) => {
+                const { line, y } = characters[index + stage];
+                const nextLine = characters[index + stage + 1]?.line;
+                if (line === nextLine && glyph.wordBreakAfter) rowEnds[line] -= wordGap;
+                slots[index] = { x: rowEnds[line] - glyph.length / 2, y };
+                rowEnds[line] -= glyph.length + letterGap;
+                return slots;
+            }, []);
+        });
+
+        const receiverLeft = width - phoneWidth;
+        entryLeft = receiverLeft + lineStarts[0];
+        receiverStages = departureOrder.map((_, stage) => {
+            const firstReceived = characters.length - 1 - stage;
+            const rowStarts = lineStarts.map(x => receiverLeft + x);
+            const slots = [];
+            for (const [slotIndex, glyph] of characters.slice(firstReceived).entries()) {
+                const { line, y } = characters[slotIndex];
+                const index = firstReceived + slotIndex;
+                slots[index] = { x: rowStarts[line] + glyph.length / 2, y };
+                rowStarts[line] += glyph.length + letterGap;
+                if (line === characters[slotIndex + 1]?.line && glyph.wordBreakAfter) rowStarts[line] += wordGap;
+            }
+            return slots;
+        });
+
+        const entryY = characters[0].y;
+        const route = (length) => [
+            `M ${exitRight - length} ${exitSlot.y} H ${center - bend}`,
+            `C ${center + bend / 2} ${exitSlot.y}, ${center - bend / 2} ${entryY}, ${center + bend} ${entryY}`,
+            `H ${entryLeft + length}`,
+        ].join(" ");
+        for (const { curve, label, length } of characters) {
+            label.setAttribute("textLength", length);
+            curve.setAttribute("d", route(length));
+        }
+
+        for (const [index, glyph] of departureOrder.entries()) {
+            const leading = departureOrder[index - 1];
+            // Preserve the timing of the readable letters on the two screens.
+            glyph.delay = leading
+                ? leading.delay + (leading.length
+                    + (leading.line === glyph.line ? letterGap : wrapGap)) / speed
+                : 0;
+            glyph.distance = glyph.curve.getTotalLength() - glyph.length;
+            glyph.arrival = glyph.distance / speed + glyph.delay;
+        }
+
+        const lastDeparture = departureOrder.at(-1);
+        const streamLength = lastDeparture.delay * speed;
+        const cipherFontSize = parseFloat(getComputedStyle(scrambled).fontSize);
+        const cipherCount = Math.max(2, Math.floor(streamLength / (cipherFontSize * 0.71)) + 1);
+        if (cipherLabels.length !== cipherCount) {
+            cipherLabels = Array.from({ length: cipherCount }, (_, index) => {
+                const label = document.createElementNS(svgNamespace, "text");
+                label.setAttribute("lengthAdjust", "spacingAndGlyphs");
+                label.setAttribute("text-anchor", "middle");
+                label.setAttribute("dy", "0.3em");
+                label.textContent = hexadecimal[hexadecimal.length - 1 - index % hexadecimal.length];
+                return label;
+            });
+            scrambled.replaceChildren(...cipherLabels);
+        }
+        streamPitch = streamLength / (cipherLabels.length - 1);
+        cipherWidth = Math.min(cipherFontSize * 0.6, streamPitch * 0.82);
+        for (const label of cipherLabels) label.setAttribute("textLength", cipherWidth);
+
+        const gap = streamGap;
+        const gapX = fraction => leftEdge + gap * fraction;
+        const exitY = exitSlot.y;
+        const rise = exitY - entryY;
+        const dipY = exitY + Math.min(rise * 0.62, gap * 0.16);
+        const crestY = entryY - Math.min(rise * 0.5, gap * 0.13);
+        const readableOrigin = exitRight - exitSlot.length;
+        const readableLimit = entryLeft + exitSlot.length;
+        const streamOrigin = Math.min(readableOrigin, leftEdge - cipherWidth);
+        const streamLimit = Math.max(readableLimit, rightEdge + cipherWidth);
+        streamCurve.setAttribute("d", [
+            `M ${streamOrigin} ${exitY} H ${leftEdge}`,
+            `C ${gapX(0.15)} ${exitY}, ${gapX(0.23)} ${dipY}, ${gapX(0.36)} ${dipY}`,
+            `C ${gapX(0.57)} ${dipY}, ${gapX(0.47)} ${crestY}, ${gapX(0.69)} ${crestY}`,
+            `C ${gapX(0.82)} ${crestY}, ${gapX(0.9)} ${entryY}, ${rightEdge} ${entryY}`,
+            `H ${streamLimit}`,
+        ].join(" "));
+        const gapStart = leftEdge - streamOrigin;
+        const gapEnd = streamCurve.getTotalLength() - (streamLimit - rightEdge);
+        // Switch whole glyphs at the phone edges instead of slicing them with the clip.
+        const edgePadding = cipherFontSize * 0.2;
+        firstWholeGlyph = gapStart + edgePadding;
+        lastWholeGlyph = gapEnd - cipherWidth - edgePadding;
+        streamStart = gapStart - cipherWidth;
+        const readableGap = exitSlot.curve.getTotalLength() - (leftEdge - readableOrigin) - (readableLimit - rightEdge);
+        streamTimingRun = cipherWidth + readableGap + streamLength;
+        streamPathRun = gapEnd + streamLength - streamStart;
+
+        cycleDuration = previewDuration + lastDeparture.arrival + arrivalDuration;
+        positionText();
+        encryptionDemo.classList.add("is-ready");
+        syncPlayback();
+    };
+
+    const routeObserver = new ResizeObserver(layout);
+    routeObserver.observe(encryptionDemo);
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+        const canFit = entry.boundingClientRect.height <= (entry.rootBounds?.height ?? Infinity);
+        const startThreshold = canFit ? 0.98 : 0.5;
+        hasStarted ||= entry.intersectionRatio >= startThreshold;
+        visible = hasStarted && entry.intersectionRatio >= 0.2;
+        syncPlayback();
+    }, { threshold: [0.2, 0.5, 0.98] });
+    visibilityObserver.observe(encryptionDemo);
+    reducedMotion.addEventListener("change", syncPlayback);
+    document.fonts.ready.then(layout);
+}
 
 const heroPanel = document.querySelector(".hero");
 const heroBackdrop = document.querySelector(".intro-hero-backdrop");
+const heroCopy = document.querySelector(".hero-copy");
 const heroPhone = document.querySelector(".hero-phone");
 const heroWorldGap = document.querySelector(".hero-world-gap");
+
+const storeFeedback = document.querySelector(".app-store-feedback");
+if (storeFeedback) {
+    document.querySelectorAll("[data-app-store]").forEach((button) => {
+        button.addEventListener("click", () => {
+            storeFeedback.textContent = `Kall isn’t available on ${button.dataset.appStore} yet.`;
+        });
+        button.disabled = false;
+    });
+}
 
 if (heroPanel instanceof HTMLElement && heroBackdrop instanceof HTMLElement) {
     const syncHeroLayout = () => {
@@ -41,6 +359,10 @@ if (heroPanel instanceof HTMLElement && heroBackdrop instanceof HTMLElement) {
         heroBackdrop.style.setProperty("--hero-panel-radius", `${radius} ${radius} 0 0`);
 
         if (heroPhone instanceof HTMLElement && heroWorldGap instanceof HTMLElement) {
+            if (heroCopy instanceof HTMLElement) {
+                const copyBottom = heroCopy.getBoundingClientRect().bottom - bounds.top;
+                heroPhone.style.setProperty("--hero-copy-floor", `${copyBottom + 24}px`);
+            }
             const phoneBounds = heroPhone.getBoundingClientRect();
             const phoneOverflow = Math.max(0, phoneBounds.bottom - bounds.bottom);
             heroWorldGap.style.setProperty("--hero-phone-gap", `${phoneOverflow + 24}px`);
@@ -50,6 +372,9 @@ if (heroPanel instanceof HTMLElement && heroBackdrop instanceof HTMLElement) {
     syncHeroLayout();
     const heroLayoutObserver = new ResizeObserver(syncHeroLayout);
     heroLayoutObserver.observe(heroPanel);
+    if (heroCopy instanceof HTMLElement) {
+        heroLayoutObserver.observe(heroCopy);
+    }
     if (heroPhone instanceof HTMLElement) {
         heroLayoutObserver.observe(heroPhone);
     }
@@ -307,42 +632,4 @@ if (globeCanvas instanceof HTMLCanvasElement && globeContext) {
         window.setTimeout(cycleConversation, 5600);
         document.addEventListener("visibilitychange", scheduleConversation);
     }
-}
-
-const stopOrbDrift = () => {
-    orbTimers.forEach((timer) => window.clearTimeout(timer));
-    orbTimers.clear();
-    heroOrbs.forEach((orb) => {
-        orb.style.setProperty("--drift-x", "0px");
-        orb.style.setProperty("--drift-y", "0px");
-    });
-};
-
-const scheduleOrbDrift = (orb, delay = Math.random() * 1200) => {
-    const timer = window.setTimeout(() => {
-        if (reducedMotion.matches) {
-            return;
-        }
-
-        const randomOffset = () => `${Math.round(Math.random() * 160 - 80)}px`;
-        orb.style.setProperty("--drift-x", randomOffset());
-        orb.style.setProperty("--drift-y", randomOffset());
-        scheduleOrbDrift(orb, 1800 + Math.random() * 3200);
-    }, delay);
-
-    orbTimers.set(orb, timer);
-};
-
-if (heroOrbs.length > 0) {
-    if (!reducedMotion.matches) {
-        heroOrbs.forEach((orb) => scheduleOrbDrift(orb));
-    }
-
-    reducedMotion.addEventListener("change", () => {
-        if (reducedMotion.matches) {
-            stopOrbDrift();
-        } else {
-            heroOrbs.forEach((orb) => scheduleOrbDrift(orb));
-        }
-    });
 }

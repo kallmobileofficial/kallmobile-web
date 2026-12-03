@@ -4,33 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffffff">
-    <title>Kall — Chat in private</title>
+    <title>Chat in private | Kall</title>
     <meta name="description" content="Start with a username. Chat in private with Kall.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kall">
+    <meta property="og:title" content="Kall — Chat in private">
+    <meta property="og:description" content="Start with a username. Send end-to-end encrypted messages from your browser and keep your personal number private.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../home.css">
-    <link rel="stylesheet" href="./kall-app.css">
-    <link rel="icon" type="image/png" href="../favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../home.css?v=mobile-first-navigation">
+    <link rel="stylesheet" href="../brand-orbs.css?v=privacy-dots">
+    <link rel="stylesheet" href="./kall-app.css?v=shared-navigation">
+    <link rel="icon" type="image/png" href="../favicon.png?v=tab-k-mark-v3">
+    <script src="../vercel-insights.js" defer></script>
 </head>
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="../index.html#top" aria-label="Kall home"><img src="../kall-wordmark.png" alt="Kall"></a>
+            <a class="brand" href="../index.html" aria-label="Kall home"><img src="../kall-wordmark.png" alt="Kall"></a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
                 <span></span>
                 <span></span>
             </button>
             <nav class="main-nav" id="main-nav" aria-label="Main navigation">
                 <div class="nav-links">
-                    <a href="#about">About the app</a>
-                    <a href="#features">Features</a>
-                    <a href="/privacy-policy/">Privacy</a>
-                    <a href="../index.html#top">Kall Mobile</a>
+                    <a href="../index.html">Kall Mobile</a>
+                    <a href="../kall-app/" aria-current="page">Kall the App</a>
+                    <a href="../legal/">Legal</a>
                 </div>
                 <div class="nav-actions">
-                    <a class="nav-sign-in" href="/sign-in/">Sign In</a>
-                    <a class="nav-cta" href="../index.html#plans">Sign Up</a>
+                    <a class="nav-sign-in" href="../sign-in/?from=app">Sign In</a>
+                    <a class="nav-cta" href="../sign-up/?from=app">Join Kall</a>
                 </div>
             </nav>
         </div>
@@ -54,8 +59,29 @@
             <div class="intro-foreground">
                 <section class="hero" aria-labelledby="hero-title">
                     <div class="hero-copy">
+                        <span class="hero-status">In development</span>
                         <h1 id="hero-title">Your phone number isn't your identity.</h1>
                         <p>Send end-to-end encrypted messages from your browser and keep your personal number to yourself.</p>
+                        <div class="app-store-buttons" role="group" aria-label="Kall App downloads">
+                            <button type="button" data-app-store="the App Store" disabled>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
+                                </svg>
+                                <span>Download on the</span>
+                                <strong>App Store</strong>
+                            </button>
+                            <button type="button" data-app-store="Google Play" disabled>
+                                <svg viewBox="0 0 256 283" aria-hidden="true" focusable="false">
+                                    <path fill="#ea4335" d="M119.553 134.916L1.06 259.061a32.14 32.14 0 0 0 47.062 19.071l133.327-75.934z" />
+                                    <path fill="#fbbc04" d="M239.37 113.814L181.715 80.79l-64.898 56.95l65.162 64.28l57.216-32.67a31.345 31.345 0 0 0 0-55.537z" />
+                                    <path fill="#4285f4" d="M1.06 23.487A30.6 30.6 0 0 0 0 31.61v219.327a32.3 32.3 0 0 0 1.06 8.124l122.555-120.966z" />
+                                    <path fill="#34a853" d="m120.436 141.274l61.278-60.483L48.564 4.503A32.85 32.85 0 0 0 32.051 0C17.644-.028 4.978 9.534 1.06 23.399z" />
+                                </svg>
+                                <span>Get it on</span>
+                                <strong>Google Play</strong>
+                            </button>
+                            <p class="app-store-feedback" role="status"></p>
+                        </div>
                     </div>
                     <div class="hero-phone" aria-hidden="true">
                         <img class="hero-phone-photo" src="../hero-phone-app.png" alt="" fetchpriority="high">
@@ -67,10 +93,10 @@
                     <p class="eyebrow">A better way to connect</p>
                     <h2 class="display-heading" id="world-title">Conversations across<br>the world.</h2>
                     <div class="world-stage">
-                        <span class="floating-message message-fr is-active" data-city="Paris" aria-live="polite">Bonjour,<br>mademoiselle !</span>
-                        <span class="floating-message message-es" data-city="Buenos Aires" aria-live="polite">¿Cómo va todo?</span>
-                        <span class="floating-message message-en" data-city="New York" aria-live="polite">Hey, what’s up?</span>
-                        <span class="floating-message message-pt" data-city="São Paulo" aria-live="polite">Bom dia,<br>como tá você?</span>
+                        <span class="floating-message message-fr chat-bubble chat-bubble-pink is-active" data-city="Paris" aria-live="polite">Bonjour,<br>mademoiselle !</span>
+                        <span class="floating-message message-es chat-bubble chat-bubble-blue" data-city="Buenos Aires" aria-live="polite">¿Cómo va todo?</span>
+                        <span class="floating-message message-en chat-bubble chat-bubble-lavender chat-bubble-tail-right" data-city="New York" aria-live="polite">Hey, what’s up?</span>
+                        <span class="floating-message message-pt chat-bubble chat-bubble-peach chat-bubble-tail-right" data-city="São Paulo" aria-live="polite">Bom dia,<br>como tá você?</span>
                         <div class="world-globe" role="group" tabindex="0" aria-label="Interactive dotted globe. Drag to rotate or use the arrow keys.">
                             <canvas class="world-globe-canvas" aria-hidden="true"></canvas>
                         </div>
@@ -79,10 +105,11 @@
             </div>
         </div>
 
+
+
         <section class="features-section" id="features" aria-labelledby="features-title">
             <div class="section-topline">
                 <div>
-                    <p class="eyebrow">Made for everyday connection</p>
                     <h2 class="display-heading" id="features-title">What you can do with Kall.</h2>
                     <small class="availability-note">Planned features; availability and timing may change.</small>
                 </div>
@@ -90,30 +117,64 @@
             <div class="feature-track capability-track" role="region" aria-label="What you can do with Kall">
                 <article class="feature-card feature-card-mint capability-card">
                     <div class="feature-card-copy">
-                        <span class="capability-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M9 11.5h30v21H23l-9 7v-7H9v-21Z"/><path d="M16 19h16M16 25h11"/></svg></span>
                         <h3>Private chats</h3>
                         <p>Have one-to-one conversations with the people you choose.</p>
+                    </div>
+                    <div class="private-chat-phones" aria-hidden="true">
+                        <div class="private-chat-phone">
+                            <img class="capability-phone-frame" src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+                        </div>
+                        <div class="private-chat-phone">
+                            <img class="capability-phone-frame" src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+                        </div>
                     </div>
                 </article>
                 <article class="feature-card feature-card-purple capability-card">
                     <div class="feature-card-copy">
-                        <span class="capability-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="7" y="12" width="24" height="24" rx="5"/><path d="m31 20 10-6v20l-10-6V20Z"/></svg></span>
                         <h3>Voice and video calls</h3>
                         <p>Talk it through or see each other face to face.</p>
+                    </div>
+                    <div class="capability-phone" aria-hidden="true">
+                        <img class="capability-phone-frame" src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+                        <div class="video-call-screen">
+                            <span class="video-call-feed"></span>
+                            <span class="video-call-self-view"></span>
+                            <div class="video-call-controls">
+                                <span><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11v1a6.5 6.5 0 0 0 13 0v-1M12 18.5v3"/></svg></span>
+                                <span><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="12" height="12" rx="2.5"/><path d="m15.5 10 5-3v10l-5-3"/></svg></span>
+                                <span class="video-call-end"><svg viewBox="0 0 24 24"><path d="M3.5 12.5a13 13 0 0 1 17 0l-1.4 3.3-4-1.3v-2.1a10 10 0 0 0-6.2 0v2.1l-4 1.3z"/></svg></span>
+                            </div>
+                        </div>
                     </div>
                 </article>
                 <article class="feature-card feature-card-photo capability-card">
                     <div class="feature-card-copy">
-                        <span class="capability-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="18" cy="17" r="6"/><circle cx="32" cy="19" r="5"/><path d="M7 37c0-6 5-10 11-10s11 4 11 10M29 29c6-1 12 2 13 8"/></svg></span>
                         <h3>Group chats</h3>
                         <p>Keep friends, family, and teams in the same conversation.</p>
+                    </div>
+                    <div class="capability-phone" aria-hidden="true">
+                        <img class="capability-phone-frame" src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+                        <div class="group-chat-screen">
+                            <span class="group-chat-name">Coffee crew</span>
+                            <span class="chat-bubble chat-bubble-lavender chat-bubble-incoming">Coffee later?</span>
+                            <span class="chat-bubble chat-bubble-blue chat-bubble-tail-right">I’m in!</span>
+                            <span class="chat-bubble chat-bubble-pink chat-bubble-incoming">Same place?</span>
+                            <span class="chat-bubble chat-bubble-peach chat-bubble-tail-right">See you there!</span>
+                        </div>
                     </div>
                 </article>
                 <article class="feature-card feature-card-forest capability-card">
                     <div class="feature-card-copy">
-                        <span class="capability-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15"/><path d="M24 15v9l7 4"/><circle cx="24" cy="24" r="20" stroke-dasharray="1 5"/></svg></span>
                         <h3>Status updates</h3>
                         <p>Share a quick update with your Kall circle.</p>
+                    </div>
+                    <div class="capability-phone" aria-hidden="true">
+                        <img class="capability-phone-frame" src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+                        <div class="status-update-screen">
+                            <div class="status-update-progress"></div>
+                            <div class="status-update-author"><strong>Maya</strong><span>2m ago</span></div>
+                            <div class="status-update-message">Taking the scenic route.</div>
+                        </div>
                     </div>
                 </article>
             </div>
@@ -134,11 +195,29 @@
             </section>
             <section class="story-section story-section-encryption" aria-labelledby="encryption-story-title">
                 <div class="story-copy">
-                    <p class="eyebrow">Private by design</p>
-                    <h2 class="display-heading" id="encryption-story-title">Only you and your people.</h2>
-                    <p>Kall-to-Kall messages are end-to-end encrypted, keeping the contents of your conversation between you and the people in it.</p>
+                    <h2 class="display-heading" id="encryption-story-title">Private by design</h2>
+                    <p>Only you and your people.</p>
                 </div>
-                <div class="story-visual" aria-hidden="true"><span>Only you<br>and your people</span></div>
+                <p class="sr-only" id="encryption-description">Kall-to-Kall messages are end-to-end encrypted, keeping the contents of your conversation between you and the people in it.</p>
+                <div class="encryption-demo" aria-hidden="true">
+                    <div class="encryption-phones">
+                        <div class="encryption-phone">
+                            <img src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+                        </div>
+                        <div class="encryption-phone">
+                            <img src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+                        </div>
+                    </div>
+                    <svg class="encryption-ticker" focusable="false">
+                        <defs>
+                            <clipPath id="encryption-screens"><rect></rect><rect></rect></clipPath>
+                            <clipPath id="encryption-gap"><rect></rect></clipPath>
+                        </defs>
+                        <g class="encryption-readable" clip-path="url(#encryption-screens)"></g>
+                        <g class="encryption-scrambled" clip-path="url(#encryption-gap)"></g>
+                    </svg>
+                    <span class="encryption-message">Kall-to-Kall messages are end-to-end encrypted.</span>
+                </div>
             </section>
             <section class="story-section story-section-browser" aria-labelledby="browser-story-title">
                 <div class="story-copy">
@@ -155,13 +234,12 @@
             </section>
             <section class="story-section story-section-number" aria-labelledby="number-story-title">
                 <div class="story-copy">
-                    <p class="eyebrow">Share on your terms</p>
                     <h2 class="display-heading" id="number-story-title">Keep your personal number private.</h2>
                     <p>When you meet someone new, share your Kall username as a way to connect without giving out your personal number.</p>
                 </div>
                 <div class="story-visual story-profile-visual" aria-hidden="true">
                     <article class="profile-card">
-                        <img class="profile-card-photo" src="../kall-private-profile-portrait.png" alt="" loading="lazy">
+                        <img class="profile-card-photo" src="./private-number-portrait.webp" alt="" width="1000" height="1500" loading="lazy">
                         <div class="profile-card-shade"></div>
                         <header class="profile-card-heading">
                                             <h3>Maya Chen</h3>
@@ -190,13 +268,12 @@
                 <div class="final-cta-mark mobile-story-mark" aria-hidden="true">K<span class="watermark-dot">.</span></div>
             </section>
         </section>
-
     </main>
 
     <footer class="site-footer">
         <div class="footer-main">
             <div class="footer-brand-block">
-                <a class="brand footer-brand" href="/#top" aria-label="Kall home"><img src="../kall-wordmark.png" alt="Kall"></a>
+                <a class="brand footer-brand" href="../index.html#top" aria-label="Kall home"><img src="../kall-wordmark.png" alt="Kall"></a>
                 <p>Call it a better connection.</p>
                 <p class="footer-smiley" aria-hidden="true">:)</p>
                 <div class="footer-social">
@@ -221,21 +298,21 @@
             </div>
             <div class="footer-links-group">
                 <h2>Explore</h2>
-                <a href="/#plans">Plans</a>
-                <a href="/#coverage">Coverage</a>
-                <a href="/#why-kall">Why Kall</a>
+                <a href="../preview-plans/?from=app">Plans</a>
+                <a href="../preview-coverage/?from=app">Coverage</a>
+                <a href="../preview-why-kall/?from=app">Why Kall</a>
             </div>
             <div class="footer-links-group">
                 <h2>Support</h2>
-                <a href="/#faq">Help center</a>
-                <a href="/sign-up/">Activate</a>
-                <a href="/#faq">Contact us</a>
+                <a href="../preview-help/?from=app">Help center</a>
+                <a href="../preview-activate/">Activate</a>
+                <a href="../contact/">Contact us</a>
             </div>
             <div class="footer-links-group footer-company-group">
                 <h2>Company</h2>
-                <a href="/about-us/">About</a>
-                <a href="/about-us/">Careers</a>
-                <a href="/privacy-policy/">Legal</a>
+                <a href="../preview-about/?from=app">About</a>
+                <a href="../preview-careers/?from=app">Careers</a>
+                <a href="../legal/">Legal</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -244,6 +321,7 @@
         </div>
     </footer>
     <script src="./world-land.js" defer></script>
-    <script src="./kall-app.js" defer></script>
+    <script src="../brand-orbs.js?v=1" defer></script>
+    <script src="./kall-app.js?v=orange-blue-cipher" defer></script>
 </body>
 </html>
