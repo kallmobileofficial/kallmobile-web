@@ -1390,11 +1390,6 @@ input:focus-visible,
     }
 }
 
-.site-footer .footer-brand-block .footer-smiley {
-    margin-top: 0.25rem;
-    line-height: 1;
-}
-
 @media (max-width: 820px) {
     .hero {
         display: flex;
