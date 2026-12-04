@@ -32,7 +32,8 @@ if (fromApp) {
 
 const updatesForm = accountPreview.querySelector(".account-updates");
 const previewPage = window.location.pathname.match(/^\/(preview-[a-z-]+)\/?$/)?.[1];
-const signupSource = previewPage ?? updatesForm.dataset.signupSource;
+const linkedPreview = params.get("source")?.match(/^preview-[a-z-]+$/)?.[0];
+const signupSource = previewPage ?? linkedPreview ?? updatesForm.dataset.signupSource;
 const updatesEmail = updatesForm.querySelector("input");
 const updatesButton = updatesForm.querySelector("button");
 const updatesStatus = updatesForm.querySelector('[role="status"]');
