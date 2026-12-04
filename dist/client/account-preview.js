@@ -34,6 +34,20 @@ const updatesForm = accountPreview.querySelector(".account-updates");
 const previewPage = window.location.pathname.match(/^\/(preview-[a-z-]+)\/?$/)?.[1];
 const linkedPreview = params.get("source")?.match(/^preview-[a-z-]+$/)?.[0];
 const signupSource = previewPage ?? linkedPreview ?? updatesForm.dataset.signupSource;
+const previewTitles = new Map([
+    ["preview-plans", "Plans"],
+    ["preview-coverage", "Coverage"],
+    ["preview-why-kall", "Why Kall"],
+    ["preview-help", "Help Center"],
+    ["preview-about", "About"],
+    ["preview-careers", "Careers"],
+    ["preview-activate", "Activate"],
+]);
+const previewTitle = previewTitles.get(signupSource);
+if (previewTitle) {
+    document.title = `${previewTitle} | Kall`;
+}
+
 const updatesEmail = updatesForm.querySelector("input");
 const updatesButton = updatesForm.querySelector("button");
 const updatesStatus = updatesForm.querySelector('[role="status"]');
