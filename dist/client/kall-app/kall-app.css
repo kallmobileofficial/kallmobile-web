@@ -289,6 +289,21 @@ input:focus-visible,
     transform: translateX(-50%);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    [data-scroll-reveal="pending"]:not(:focus-within, :target, :has(:target)) {
+        opacity: 0;
+        translate: 0 12px;
+    }
+
+    [data-scroll-reveal="revealed"]:not(:focus-within, :target, :has(:target)) {
+        transition: opacity 600ms ease-out, translate 600ms ease-out;
+    }
+
+    [data-scroll-reveal="revealed"][data-scroll-reveal-visual]:not(:focus-within, :target, :has(:target)) {
+        transition-delay: 120ms;
+    }
+}
+
 .world-section {
     display: flex;
     min-height: 58rem;
@@ -324,6 +339,7 @@ input:focus-visible,
     min-height: 31rem;
     place-items: center;
     margin-top: 2rem;
+    padding-top: 5rem;
 }
 
 .world-globe {
@@ -391,39 +407,46 @@ input:focus-visible,
 .floating-message {
     position: absolute;
     z-index: 2;
-    padding: 1.1rem 1.4rem;
-    font-size: clamp(1rem, 2vw, 1.45rem);
-    opacity: 0;
-    transform: translateY(0.7rem) scale(0.98);
-    transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    top: 0;
+    left: 0;
+    width: max-content;
+    max-width: min(13rem, 100%);
+    padding: 0.65rem 1rem;
+    border-radius: var(--bubble-radius);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.3;
+    transform: translate(var(--message-x), calc(var(--message-y) + 14px));
     pointer-events: none;
 }
 
-.floating-message.is-active {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+.floating-message[data-placement="above"] {
+    transform: translate(var(--message-x), calc(var(--message-y) - 100% - 14px));
 }
 
-.message-fr,
-.message-es {
-    top: 15%;
-    right: 3%;
+.floating-message::after {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: var(--message-tail-x);
+    width: 14px;
+    height: 9px;
+    background: inherit;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    transform: translateX(-50%);
+    content: "";
 }
 
-.message-en {
-    top: 13%;
-    left: 2%;
+.floating-message[data-placement="above"]::after {
+    top: calc(100% - 1px);
+    bottom: auto;
+    transform: translateX(-50%) rotate(180deg);
 }
 
-.message-pt {
-    top: 15%;
-    left: 2%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .floating-message {
-        transition-duration: 1ms;
-    }
+.floating-message-city {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
 }
 
 .features-section {
@@ -988,7 +1011,7 @@ input:focus-visible,
 
 .story-section-mobile .mobile-story-mark {
     z-index: 0;
-    right: 0;
+    right: var(--mark-right, 0px);
 }
 
 .story-profile-visual {
@@ -997,6 +1020,42 @@ input:focus-visible,
 
 .story-profile-visual::before {
     display: none;
+}
+
+.profile-privacy-toggle:not([hidden]) {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    justify-self: center;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.profile-privacy-toggle:hover {
+    background: #efeee8;
+}
+
+.profile-privacy-toggle[aria-expanded="false"] .profile-eye-open,
+.profile-privacy-toggle[aria-expanded="true"] .profile-eye-closed {
+    display: none;
+}
+
+@media (min-width: 541px) {
+    .story-section-number:has(.profile-privacy-toggle:not([hidden])) {
+        grid-template-columns: minmax(0, 1fr) clamp(3rem, 8vw, 8rem) minmax(18rem, 0.8fr);
+        column-gap: 0;
+    }
+}
+
+@media (min-width: 541px) and (max-width: 800px) {
+    .story-section-number:has(.profile-privacy-toggle:not([hidden])) {
+        grid-template-columns: minmax(0, 1fr) 3rem minmax(14rem, 0.7fr);
+    }
 }
 
 .profile-card {
@@ -1139,9 +1198,22 @@ input:focus-visible,
     padding-top: 0.35rem;
 }
 
-.profile-card-phone-value,
-.profile-card-number small {
+.profile-card-number-interactive span {
+    font: inherit;
+    letter-spacing: inherit;
+}
+
+.profile-card-number:not(.is-manual) :is(.profile-card-phone-value, small) {
     animation: profile-number-privacy 4.5s ease-in-out infinite alternate;
+}
+
+.profile-card-number.is-manual :is(.profile-card-phone-value, small) {
+    transition: filter 450ms ease-in-out, opacity 450ms ease-in-out;
+}
+
+.profile-card-number.is-blurred :is(.profile-card-phone-value, small) {
+    filter: blur(7px);
+    opacity: 0.58;
 }
 
 @keyframes profile-number-privacy {
@@ -1157,8 +1229,11 @@ input:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .profile-card-phone-value,
-    .profile-card-number small {
+    .profile-card-number.is-manual :is(.profile-card-phone-value, small) {
+        transition: none;
+    }
+
+    .profile-card-number:not(.is-manual) :is(.profile-card-phone-value, small) {
         animation: none;
         filter: blur(4px);
         opacity: 0.72;
@@ -1548,26 +1623,6 @@ input:focus-visible,
         min-height: 22rem;
     }
 
-    .message-fr {
-        top: 6%;
-        right: 0;
-    }
-
-    .message-es {
-        top: 6%;
-        right: 0;
-    }
-
-    .message-en {
-        top: 4%;
-        left: 0;
-    }
-
-    .message-pt {
-        top: 6%;
-        left: 0;
-    }
-
     .features-section {
         padding-bottom: 4rem;
     }
@@ -1621,12 +1676,20 @@ input:focus-visible,
     .device-macbook {
         top: 0;
         right: 0;
-        width: 78%;
+        width: 70%;
     }
 
     .device-remote {
-        top: 5rem;
+        top: clamp(2.25rem, 10vw, 3.25rem);
         width: 17%;
+    }
+
+    .device-ipad {
+        bottom: -3%;
+    }
+
+    .device-watch {
+        right: 16%;
     }
 
     .story-username-visual {
@@ -1717,8 +1780,15 @@ input:focus-visible,
 }
 
 
-@media (max-width: 540px) {
-    .story-section-mobile .story-visual {
-        min-height: 21rem;
+@media (max-width: 640px) {
+    .story-section-mobile {
+        width: 100%;
+        overflow: hidden;
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline: 1.25rem;
+    }
+
+    .story-mobile-visual {
+        display: none;
     }
 }

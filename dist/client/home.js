@@ -2,25 +2,94 @@ const menuButton = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector("#main-nav");
 
 if (menuButton && mainNav) {
-    const setMenuOpen = (isOpen) => {
+    const header = menuButton.closest(".site-header");
+    const mobileLayout = window.matchMedia("(max-width: 980px)");
+    const reduceMenuMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let closeTimer;
+    const setMenuOpen = (isOpen, animateClose = true) => {
+        const wasOpen = mainNav.classList.contains("is-open");
+        window.clearTimeout(closeTimer);
+        mainNav.classList.remove("is-closing");
+
+        if (isOpen) mainNav.scrollTop = 0;
+        if (!isOpen && wasOpen && animateClose && mobileLayout.matches && !reduceMenuMotion.matches) {
+            mainNav.classList.add("is-closing");
+            closeTimer = window.setTimeout(() => mainNav.classList.remove("is-closing"), 350);
+        }
+
         menuButton.setAttribute("aria-expanded", String(isOpen));
         menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
         mainNav.classList.toggle("is-open", isOpen);
+        mainNav.inert = mobileLayout.matches && !isOpen;
     };
 
     menuButton.addEventListener("click", () => {
-        setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+        if (mobileLayout.matches) setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
     });
 
-    mainNav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => setMenuOpen(false));
+    header?.addEventListener("focusout", (event) => {
+        if (mainNav.classList.contains("is-open") && event.relatedTarget && !header.contains(event.relatedTarget)) {
+            setMenuOpen(false);
+        }
+    });
+
+    mobileLayout.addEventListener("change", () => setMenuOpen(false, false));
+    mainNav.inert = mobileLayout.matches;
+
+    header?.querySelectorAll(".brand, .main-nav a").forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false, false));
     });
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
             setMenuOpen(false);
             menuButton.focus();
         }
+    });
+}
+
+const faqSummaries = document.querySelectorAll(".faq-list details > summary");
+
+if (faqSummaries.length) {
+    const reducedFaqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    faqSummaries.forEach((summary) => {
+        const question = summary.parentElement;
+        let animation;
+
+        summary.addEventListener("click", (event) => {
+            if (event.defaultPrevented || typeof question.animate !== "function") return;
+
+            event.preventDefault();
+            const opening = !question.open || question.classList.contains("is-closing");
+            const startHeight = question.getBoundingClientRect().height;
+            animation?.cancel();
+
+            if (reducedFaqMotion.matches) {
+                question.open = opening;
+                question.classList.remove("is-closing");
+                return;
+            }
+
+            question.open = true;
+            question.classList.toggle("is-closing", !opening);
+            const endHeight = (opening ? question : summary).getBoundingClientRect().height;
+
+            const nextAnimation = question.animate(
+                [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+                { duration: opening ? 300 : 230, easing: "cubic-bezier(0.25, 0.8, 0.25, 1)", fill: "both" },
+            );
+
+            animation = nextAnimation;
+            nextAnimation.onfinish = () => {
+                if (animation !== nextAnimation) return;
+
+                question.open = opening;
+                question.classList.remove("is-closing");
+                nextAnimation.cancel();
+                animation = undefined;
+            };
+        });
     });
 }
 

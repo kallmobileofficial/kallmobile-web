@@ -13,9 +13,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../home.css?v=mobile-first-navigation">
+    <link rel="stylesheet" href="../../home.css?v=mobile-menu-stability">
     <link rel="stylesheet" href="../../brand-orbs.css?v=privacy-dots">
-    <link rel="stylesheet" href="../kall-app.css?v=shared-navigation">
+    <link rel="stylesheet" href="../kall-app.css?v=globe-message-placement">
     <link rel="icon" type="image/png" href="../../favicon.png?v=tab-k-mark-v3">
     <script src="../../vercel-insights.js" defer></script>
 </head>
@@ -46,10 +46,10 @@
             <p class="eyebrow">A better way to connect</p>
             <h1 class="display-heading" id="world-title">Conversations across<br>the world.</h1>
             <div class="world-stage">
-                <span class="floating-message message-fr chat-bubble chat-bubble-pink is-active" data-city="Paris" aria-live="polite">Bonjour,<br>mademoiselle !</span>
-                <span class="floating-message message-es chat-bubble chat-bubble-blue" data-city="Buenos Aires" aria-live="polite">¿Cómo va todo?</span>
-                <span class="floating-message message-en chat-bubble chat-bubble-lavender chat-bubble-tail-right" data-city="New York" aria-live="polite">Hey, what’s up?</span>
-                <span class="floating-message message-pt chat-bubble chat-bubble-peach chat-bubble-tail-right" data-city="São Paulo" aria-live="polite">Bom dia,<br>como tá você?</span>
+                <span class="floating-message chat-bubble chat-bubble-peach" hidden>
+                    <span class="floating-message-city"></span>
+                    <span class="floating-message-text" dir="auto"></span>
+                </span>
                 <div class="world-globe" role="group" tabindex="0" aria-label="Interactive dotted globe. Drag to rotate or use the arrow keys.">
                     <canvas class="world-globe-canvas" aria-hidden="true"></canvas>
                 </div>
@@ -197,6 +197,6 @@
     </footer>
     <script src="../world-land.js" defer></script>
     <script src="../../brand-orbs.js?v=1" defer></script>
-    <script src="../kall-app.js?v=orange-blue-cipher" defer></script>
+    <script src="../kall-app.js?v=mobile-menu-stability" defer></script>
 </body>
 </html>

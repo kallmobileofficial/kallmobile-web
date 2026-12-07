@@ -2,28 +2,130 @@ const menuButton = document.querySelector(".menu-toggle");
 const appNav = document.querySelector("#main-nav");
 
 if (menuButton && appNav) {
-    const setMenuOpen = (isOpen) => {
+    const header = menuButton.closest(".site-header");
+    const mobileLayout = window.matchMedia("(max-width: 980px)");
+    const reduceMenuMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let closeTimer;
+    const setMenuOpen = (isOpen, animateClose = true) => {
+        const wasOpen = appNav.classList.contains("is-open");
+        window.clearTimeout(closeTimer);
+        appNav.classList.remove("is-closing");
+
+        if (isOpen) appNav.scrollTop = 0;
+        if (!isOpen && wasOpen && animateClose && mobileLayout.matches && !reduceMenuMotion.matches) {
+            appNav.classList.add("is-closing");
+            closeTimer = window.setTimeout(() => appNav.classList.remove("is-closing"), 350);
+        }
+
         menuButton.setAttribute("aria-expanded", String(isOpen));
         menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
         appNav.classList.toggle("is-open", isOpen);
+        appNav.inert = mobileLayout.matches && !isOpen;
     };
 
     menuButton.addEventListener("click", () => {
-        setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+        if (mobileLayout.matches) setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
     });
 
-    appNav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => setMenuOpen(false));
+    header?.addEventListener("focusout", (event) => {
+        if (appNav.classList.contains("is-open") && event.relatedTarget && !header.contains(event.relatedTarget)) {
+            setMenuOpen(false);
+        }
+    });
+
+    mobileLayout.addEventListener("change", () => setMenuOpen(false, false));
+    appNav.inert = mobileLayout.matches;
+
+    header?.querySelectorAll(".brand, .main-nav a").forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false, false));
     });
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        if (event.key === "Escape" && appNav.classList.contains("is-open")) {
             setMenuOpen(false);
             menuButton.focus();
         }
     });
 }
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const scrollRevealElements = document.querySelectorAll("[data-scroll-reveal]");
+
+if (scrollRevealElements.length && !reducedMotion.matches && "IntersectionObserver" in window) {
+    const viewportHeight = document.documentElement.clientHeight;
+    const revealInset = Math.min(112, Math.round(viewportHeight * 0.2));
+    const revealByTrigger = new Map();
+    const waitingVisuals = new Map();
+    const revealObserver = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+            const element = revealByTrigger.get(target);
+            if (!isIntersecting || !element) continue;
+
+            revealObserver.unobserve(target);
+            revealByTrigger.delete(target);
+
+            if (element.hasAttribute("data-scroll-reveal-visual")) {
+                const copy = element.parentElement.querySelector(":scope > [data-scroll-reveal]:not([data-scroll-reveal-visual])");
+                if (copy?.dataset.scrollReveal === "pending") {
+                    waitingVisuals.set(copy, element);
+                    continue;
+                }
+            }
+
+            element.dataset.scrollReveal = "revealed";
+            const visual = waitingVisuals.get(element);
+            if (visual) {
+                visual.dataset.scrollReveal = "revealed";
+                waitingVisuals.delete(element);
+            }
+        }
+    }, { rootMargin: `0px 0px -${revealInset}px 0px` });
+
+    for (const element of scrollRevealElements) {
+        const trigger = element.querySelector(".display-heading, .world-globe") ?? element;
+        if (trigger.getBoundingClientRect().top < viewportHeight - revealInset) continue;
+        revealByTrigger.set(trigger, element);
+    }
+    for (const [trigger, element] of revealByTrigger) {
+        element.dataset.scrollReveal = "pending";
+        revealObserver.observe(trigger);
+    }
+}
+
+const phonePrivacyToggle = document.querySelector(".profile-privacy-toggle");
+const demoPhoneNumber = document.getElementById("demo-phone-number");
+const demoPhoneRow = demoPhoneNumber?.closest(".profile-card-number");
+
+if (phonePrivacyToggle && demoPhoneRow) {
+    const blurTargets = demoPhoneRow.querySelectorAll(".profile-card-phone-value, small");
+    phonePrivacyToggle.addEventListener("click", () => {
+        const showNumber = phonePrivacyToggle.getAttribute("aria-expanded") === "false";
+        const isTakingControl = !demoPhoneRow.classList.contains("is-manual") && !reducedMotion.matches;
+        if (isTakingControl) {
+            // Start the manual transition from the current frame of the automatic animation.
+            for (const target of blurTargets) {
+                const { filter, opacity } = window.getComputedStyle(target);
+                target.style.filter = filter;
+                target.style.opacity = opacity;
+            }
+        }
+
+        demoPhoneRow.classList.add("is-manual");
+        demoPhoneRow.classList.toggle("is-blurred", !showNumber);
+        demoPhoneNumber.setAttribute("aria-hidden", String(!showNumber));
+        phonePrivacyToggle.setAttribute("aria-expanded", String(showNumber));
+        phonePrivacyToggle.setAttribute("aria-label", showNumber ? "Hide demo phone number" : "Show demo phone number");
+
+        if (isTakingControl) {
+            // Resolve the frozen frame before exposing the CSS transition's destination.
+            void window.getComputedStyle(demoPhoneNumber).filter;
+            for (const target of blurTargets) {
+                target.style.removeProperty("filter");
+                target.style.removeProperty("opacity");
+            }
+        }
+    });
+    phonePrivacyToggle.hidden = false;
+}
 
 const encryptionDemo = document.querySelector(".encryption-demo");
 
@@ -385,13 +487,33 @@ const globeContext = globeCanvas instanceof HTMLCanvasElement ? globeCanvas.getC
 
 if (globeCanvas instanceof HTMLCanvasElement && globeContext) {
     const conversations = [
-        { city: "Paris", coordinates: [2.35, 48.86] },
-        { city: "Buenos Aires", coordinates: [-58.38, -34.6] },
-        { city: "New York", coordinates: [-74, 40.71] },
-        { city: "São Paulo", coordinates: [-46.63, -23.55] },
+        { city: "Paris", coordinates: [2.35, 48.86], lang: "fr", messages: ["Salut, ça va ?", "Un café demain ?", "On se voit bientôt ?", "Je t’envoie la photo !"] },
+        { city: "Buenos Aires", coordinates: [-58.38, -34.6], lang: "es-AR", messages: ["¿Cómo va todo?", "¿Tomamos un mate?", "¡Ya estoy llegando!", "Te mando un audio."] },
+        { city: "New York", coordinates: [-74, 40.71], lang: "en", messages: ["Hey, what’s up?", "Coffee after work?", "Just got home!", "Send me that playlist."] },
+        { city: "São Paulo", coordinates: [-46.63, -23.55], lang: "pt-BR", messages: ["Bom dia! Tudo bem?", "Bora tomar um café?", "Cheguei!", "Me manda a foto?"] },
+        { city: "Mexico City", coordinates: [-99.13, 19.43], lang: "es-MX", messages: ["¿Cómo andas?", "¿Vamos por unos tacos?", "¡Ya voy en camino!", "¿Te marco al rato?"] },
+        { city: "Lagos", coordinates: [3.38, 6.52], lang: "en-NG", messages: ["How far?", "You dey around?", "I go call you later.", "I don reach!"] },
+        { city: "Cairo", coordinates: [31.24, 30.04], lang: "ar-EG", messages: ["إزيك؟", "وصلت خلاص!", "نتقابل بكرة؟", "هكلمك بعدين."] },
+        { city: "Mumbai", coordinates: [72.88, 19.08], lang: "hi", messages: ["कैसे हो?", "चाय पीने चलें?", "मैं पहुँच गया!", "कल बात करें?"] },
+        { city: "Bangkok", coordinates: [100.50, 13.76], lang: "th", messages: ["สบายดีไหม?", "เจอกันพรุ่งนี้นะ", "ถึงแล้ว!", "ไปกินข้าวกันไหม?"] },
+        { city: "Singapore", coordinates: [103.82, 1.35], lang: "en-SG", messages: ["Lunch later?", "I’m on my way!", "Same place as last time?", "Can call after dinner?"] },
+        { city: "Jakarta", coordinates: [106.85, -6.21], lang: "id", messages: ["Apa kabar?", "Ngopi yuk!", "Aku sudah sampai!", "Nanti aku telepon, ya."] },
+        { city: "Manila", coordinates: [120.98, 14.60], lang: "fil", messages: ["Kumusta?", "Kape tayo?", "Papunta na ako!", "Tawagan kita mamaya."] },
+        { city: "Shanghai", coordinates: [121.47, 31.23], lang: "zh-Hans", messages: ["你到了吗？", "明天见！", "一起喝咖啡吗？", "我在路上。"] },
+        { city: "Tokyo", coordinates: [139.69, 35.68], lang: "ja", messages: ["元気？", "あとで電話するね。", "もう着いたよ！", "明日会える？"] },
+        { city: "Seoul", coordinates: [126.98, 37.57], lang: "ko", messages: ["잘 지내?", "나 도착했어!", "내일 만날래?", "사진 보내 줄래?"] },
+        { city: "Sydney", coordinates: [151.21, -33.87], lang: "en-AU", messages: ["How’s it going?", "Beach tomorrow?", "Just landed!", "Catch you after work?"] },
+        { city: "Auckland", coordinates: [174.76, -36.85], lang: "en-NZ", messages: ["Kia ora!", "Coffee this arvo?", "See you by the water.", "Give me a call later."] },
+        { city: "Honolulu", coordinates: [-157.86, 21.31], lang: "en-US", messages: ["Aloha!", "Meet at the beach?", "Just got here!", "I’ll send you a photo."] },
     ];
-    const conversationMessages = Array.from(document.querySelectorAll(".floating-message"));
-    let activeConversation = 0;
+    const worldStage = globeCanvas.closest(".world-stage");
+    const messageBubble = worldStage.querySelector(".floating-message");
+    const messageCity = messageBubble.querySelector(".floating-message-city");
+    const messageText = messageBubble.querySelector(".floating-message-text");
+    const messageHistory = new Map();
+    const spinSpeed = 0.000063;
+    let activeConversation;
+    let nextConversationTime = 0;
 
     const landColors = {
         "North America": "#ed83b1",
@@ -422,6 +544,44 @@ if (globeCanvas instanceof HTMLCanvasElement && globeContext) {
     let lastPointerTime = 0;
     const globeElement = globeCanvas.closest(".world-globe");
     const hasManualOffset = () => Math.abs(manualYaw) > 0.001 || Math.abs(manualPitch) > 0.001;
+    const pickRandom = (items) => items[Math.floor(Math.random() * items.length)];
+
+    const selectConversation = (project, time) => {
+        const duration = 4300 + Math.random() * 1500;
+        const turnDuringMessage = reducedMotion.matches ? 0 : spinSpeed * duration;
+        const visible = conversations.filter(({ coordinates }) => (
+            project(...coordinates).depth > 0.32 && project(...coordinates, turnDuringMessage).depth > 0.22
+        ));
+        const newCities = visible.filter((conversation) => !messageHistory.has(conversation));
+        const next = newCities.length
+            ? pickRandom(newCities)
+            : [...messageHistory.keys()].find((conversation) => visible.includes(conversation));
+        nextConversationTime = time + (next ? duration : 350);
+        if (!next) return;
+
+        const message = pickRandom(next.messages.filter((text) => text !== messageHistory.get(next)));
+        // Keep the map ordered from the least recently shown city to the most recent.
+        messageHistory.delete(next);
+        messageHistory.set(next, message);
+        activeConversation = next;
+        messageCity.textContent = next.city;
+        messageText.textContent = message;
+        messageText.lang = next.lang;
+    };
+
+    const positionMessage = (marker) => {
+        const markerX = globeElement.offsetLeft + marker.x;
+        const markerY = globeElement.offsetTop + marker.y;
+        const bubbleWidth = messageBubble.offsetWidth;
+        const tailAnchor = bubbleWidth * (0.8 - 0.6 * marker.x / globeSize);
+        const bubbleX = Math.max(0, Math.min(markerX - tailAnchor, worldStage.clientWidth - bubbleWidth));
+        const placement = marker.y < globeSize / 2 ? "above" : "below";
+
+        if (messageBubble.dataset.placement !== placement) messageBubble.dataset.placement = placement;
+        messageBubble.style.setProperty("--message-x", `${bubbleX}px`);
+        messageBubble.style.setProperty("--message-y", `${markerY}px`);
+        messageBubble.style.setProperty("--message-tail-x", `${markerX - bubbleX}px`);
+    };
 
     const drawGlobe = (time = 0) => {
         const size = globeCanvas.clientWidth;
@@ -438,11 +598,11 @@ if (globeCanvas instanceof HTMLCanvasElement && globeContext) {
 
         const center = size / 2;
         const radius = size * 0.485;
-        const rotation = (reducedMotion.matches ? -0.45 : time * 0.000063) + manualYaw;
+        const rotation = (reducedMotion.matches ? -0.45 : time * spinSpeed) + manualYaw;
         const pitch = manualPitch;
-        const project = (longitude, latitude) => {
+        const project = (longitude, latitude, extraYaw = 0) => {
             const lat = latitude * Math.PI / 180;
-            const lon = longitude * Math.PI / 180 + rotation;
+            const lon = longitude * Math.PI / 180 + rotation + extraYaw;
             const x = Math.cos(lat) * Math.sin(lon);
             const y = Math.sin(lat);
             const z = Math.cos(lat) * Math.cos(lon);
@@ -471,8 +631,23 @@ if (globeCanvas instanceof HTMLCanvasElement && globeContext) {
             globeContext.fill();
         }
 
-        const marker = project(...conversations[activeConversation].coordinates);
-        if (marker.depth > 0) {
+        globeSize = size;
+        let marker = activeConversation && project(...activeConversation.coordinates);
+        const markerVisible = marker && marker.depth > 0.12;
+        if (activeConversation && !markerVisible) {
+            activeConversation = undefined;
+            nextConversationTime = time;
+        }
+        if ((!markerVisible || !reducedMotion.matches) && time >= nextConversationTime) {
+            selectConversation(project, time);
+            marker = activeConversation && project(...activeConversation.coordinates);
+        }
+
+        const showMessage = Boolean(marker && marker.depth > 0.12);
+        messageBubble.hidden = !showMessage;
+        if (showMessage) {
+            positionMessage(marker);
+            globeContext.globalAlpha = 1;
             globeContext.beginPath();
             globeContext.arc(marker.x, marker.y, 8, 0, Math.PI * 2);
             globeContext.fillStyle = "rgba(115, 190, 244, 0.24)";
@@ -484,7 +659,6 @@ if (globeCanvas instanceof HTMLCanvasElement && globeContext) {
         }
 
         globeContext.restore();
-        globeSize = size;
     };
 
     const animateGlobe = (time) => {
@@ -593,9 +767,9 @@ if (globeCanvas instanceof HTMLCanvasElement && globeContext) {
     };
 
     drawGlobe();
-    new ResizeObserver(() => {
-        if (globeCanvas.clientWidth !== globeSize) drawGlobe(lastGlobeDraw);
-    }).observe(globeCanvas);
+    const globeResizeObserver = new ResizeObserver(() => drawGlobe(lastGlobeDraw));
+    globeResizeObserver.observe(globeCanvas);
+    globeResizeObserver.observe(worldStage);
     new IntersectionObserver(([entry]) => {
         globeVisible = entry.isIntersecting;
         if (globeVisible) startGlobe();
@@ -609,27 +783,11 @@ if (globeCanvas instanceof HTMLCanvasElement && globeContext) {
         if (reducedMotion.matches) {
             if (globeFrame) window.cancelAnimationFrame(globeFrame);
             globeFrame = 0;
+            nextConversationTime = 0;
             drawGlobe();
         } else {
             startGlobe();
         }
     });
     startGlobe();
-
-    if (conversationMessages.length > 1) {
-        const cycleConversation = () => {
-            conversationMessages[activeConversation]?.classList.remove("is-active");
-            activeConversation = (activeConversation + 1) % conversationMessages.length;
-            conversationMessages[activeConversation]?.classList.add("is-active");
-            drawGlobe(performance.now());
-            if (!document.hidden) window.setTimeout(cycleConversation, 5600);
-        };
-
-        const scheduleConversation = () => {
-            if (!document.hidden) window.setTimeout(cycleConversation, 5600);
-        };
-
-        window.setTimeout(cycleConversation, 5600);
-        document.addEventListener("visibilitychange", scheduleConversation);
-    }
 }
