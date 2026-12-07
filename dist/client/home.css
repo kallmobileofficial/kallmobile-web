@@ -13,8 +13,9 @@
 }
 
 html {
+    --anchor-offset: 6rem;
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: var(--anchor-offset);
 }
 
 body {
@@ -556,10 +557,18 @@ summary:focus-visible {
 }
 
 .plan-grid {
+    --plan-card-min-height: 34rem;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
     margin-top: 3.5rem;
+}
+
+@media (min-width: 981px) {
+    #plan-options {
+        /* Leave room below the cards for the pricing note. */
+        scroll-margin-top: max(0px, calc((100dvh - var(--anchor-offset) - var(--plan-card-min-height) - 2rem) / 2));
+    }
 }
 
 .plan-card {
@@ -568,7 +577,7 @@ summary:focus-visible {
     isolation: isolate;
     display: flex;
     overflow: clip;
-    min-height: 34rem;
+    min-height: var(--plan-card-min-height, 34rem);
     flex-direction: column;
     padding: clamp(1.75rem, 3vw, 2.25rem);
     border-radius: 1.75rem;
