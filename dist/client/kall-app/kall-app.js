@@ -37,7 +37,22 @@ if (menuButton && appNav) {
     appNav.inert = mobileLayout.matches;
 
     header?.querySelectorAll(".brand, .main-nav a").forEach((link) => {
-        link.addEventListener("click", () => setMenuOpen(false, false));
+        link.addEventListener("click", (event) => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (link.target && link.target !== "_self") return;
+
+            const destination = new URL(link.href);
+            const currentPage = new URL(window.location.href);
+            if (!destination.hash) return;
+            destination.hash = "";
+            currentPage.hash = "";
+            if (destination.href === currentPage.href) setMenuOpen(false, false);
+        });
+    });
+
+    // Keep the menu covering the outgoing page until the browser swaps documents.
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted && appNav.classList.contains("is-open")) setMenuOpen(false, false);
     });
 
     document.addEventListener("keydown", (event) => {
