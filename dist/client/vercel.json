@@ -6,6 +6,9 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ],
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/preview-plans/", "destination": "/under-construction/index.html" },
     { "source": "/preview-coverage/", "destination": "/under-construction/index.html" },

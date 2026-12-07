@@ -20,7 +20,7 @@ if (planName) {
     planPreview.querySelector("[data-plan-billing]").textContent =
         planKey === "unlimited" && billing === "monthly" ? "$15/month · in development" : billingCopy;
     planPreview.hidden = false;
-    returnLink.href = "../index.html#plans";
+    returnLink.href = "../#plans";
     returnLink.textContent = "Back to plans";
 }
 

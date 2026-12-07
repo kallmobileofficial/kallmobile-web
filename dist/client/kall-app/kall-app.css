@@ -315,6 +315,10 @@ input:focus-visible,
     text-align: center;
 }
 
+.world-section .eyebrow {
+    justify-content: center;
+}
+
 .eyebrow {
     margin: 0 0 1rem;
     color: var(--muted);
