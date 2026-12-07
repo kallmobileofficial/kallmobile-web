@@ -3,11 +3,17 @@
     const mobile = window.matchMedia("(max-width: 980px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const transitionKey = "kall-menu-destination";
+    const visitKey = "kall-site-opened";
 
     try {
         const destination = sessionStorage.getItem(transitionKey);
         sessionStorage.removeItem(transitionKey);
-        if (destination === window.location.href && mobile.matches && !reducedMotion.matches) {
+        const navigation = window.performance.getEntriesByType("navigation")[0];
+        const firstVisit = !sessionStorage.getItem(visitKey) && (!navigation || navigation.type === "navigate");
+        sessionStorage.setItem(visitKey, "true");
+
+        const fromMobileMenu = destination === window.location.href && mobile.matches;
+        if ((firstVisit || fromMobileMenu) && !reducedMotion.matches) {
             root.dataset.menuPageTransition = "in";
         }
     } catch {

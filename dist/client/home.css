@@ -1332,7 +1332,9 @@ summary:focus-visible {
         content: "";
         animation: menu-page-fade 190ms ease-in-out 160ms both;
     }
+}
 
+@media (prefers-reduced-motion: no-preference) {
     html[data-menu-page-transition="in"] body > .site-header {
         animation: menu-page-reveal 175ms ease-out 35ms both;
     }
