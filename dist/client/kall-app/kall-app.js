@@ -197,12 +197,10 @@ if (encryptionDemo) {
     let receiverStages = [];
     let exitRight = 0;
     let entryLeft = 0;
-    let streamPitch = 0;
-    let streamStart = 0;
-    let streamTimingRun = 0;
-    let streamPathRun = 0;
-    let firstWholeGlyph = 0;
-    let lastWholeGlyph = 0;
+    let senderHandoffs = [];
+    let receiverHandoffs = [];
+    let streamExit = 0;
+    let streamEntry = 0;
     let cipherWidth = 0;
     let streamLeft = 0;
     let streamGap = 0;
@@ -233,7 +231,7 @@ if (encryptionDemo) {
             const onReceiver = travelTime >= arrival;
             let x = 0;
             let y = 0;
-            let hideDuringWrap = false;
+            let opacity = 1;
 
             if (onSender || onReceiver) {
                 const stages = onSender ? senderStages : receiverStages;
@@ -241,28 +239,32 @@ if (encryptionDemo) {
                 const slot = stages[stage][index];
                 const next = stages[stage + 1]?.[index] ?? slot;
                 const changesLine = slot.y !== next.y;
-                // Reveal the glyph in its new slot on the next step, without drawing a return path.
-                hideDuringWrap = changesLine && progress > 0;
-                const column = changesLine ? slot.x : slot.x + (next.x - slot.x) * progress;
+                // Fade through the line break while the other letters keep sliding along their row.
+                const rowSlot = changesLine && progress >= 0.5 ? next : slot;
+                if (changesLine) opacity = Math.abs(1 - 2 * progress);
+                const column = changesLine ? rowSlot.x : slot.x + (next.x - slot.x) * progress;
                 x = column - (onSender ? exitRight - length / 2 : entryLeft + length / 2);
-                y = slot.y - (onSender ? exitSlot.y : characters[0].y);
+                y = rowSlot.y - (onSender ? exitSlot.y : characters[0].y);
             }
 
-            label.setAttribute("opacity", hideDuringWrap ? 0 : 1);
+            label.setAttribute("opacity", opacity);
             label.setAttribute("transform", `translate(${x} ${y})`);
             label.firstElementChild.setAttribute("startOffset", offset);
         }
 
-        const linearOffset = travelTime * speed;
-        const progress = Math.max(0, Math.min(1, (linearOffset - streamStart) / streamTimingRun));
-        // Ease the whole stream on a single clock so the distance between letters stays fixed.
-        const easedProgress = progress + 0.16 * progress * (1 - progress);
-        const streamOffset = linearOffset - streamTimingRun * progress + streamPathRun * easedProgress;
+        const [firstExit, lastExit] = senderHandoffs;
+        const [firstEntry, lastEntry] = receiverHandoffs;
         for (const [index, label] of cipherLabels.entries()) {
-            const offset = streamOffset - index * streamPitch;
-            const isVisible = offset >= firstWholeGlyph && offset <= lastWholeGlyph;
-            label.setAttribute("opacity", isVisible ? 1 : 0);
-            if (!isVisible) continue;
+            const fraction = index / (cipherLabels.length - 1);
+            const exitTime = firstExit + fraction * (lastExit - firstExit);
+            const entryTime = firstEntry + fraction * (lastEntry - firstEntry);
+            const progress = (travelTime - exitTime) / (entryTime - exitTime);
+            const offset = streamExit + progress * (streamEntry - cipherWidth - streamExit);
+            // Fade across the edge of the gap, leaving the phone frame clear.
+            const visibleWidth = Math.min(offset + cipherWidth - streamExit, streamEntry - offset);
+            const reveal = Math.max(0, Math.min(1, visibleWidth / cipherWidth));
+            label.setAttribute("opacity", reveal * reveal * (3 - 2 * reveal));
+            if (reveal === 0) continue;
 
             // Move whole glyphs along the curve so a bend cannot clip their outlines.
             const midpoint = offset + cipherWidth / 2;
@@ -332,14 +334,18 @@ if (encryptionDemo) {
         const phoneWidth = sender.getBoundingClientRect().width;
         const center = width / 2;
         const leftCenter = phoneWidth / 2;
-        const leftEdge = phoneWidth * 0.85;
-        const rightEdge = width - leftEdge;
-        streamLeft = leftEdge;
-        streamGap = rightEdge - leftEdge;
-        const bend = (center - leftEdge) * 0.56;
+        // The PNG includes transparent margins and a metal frame around the display.
+        const senderScreenEdge = phoneWidth * 0.83;
+        const receiverScreenEdge = width - senderScreenEdge;
+        const senderFrameEdge = phoneWidth * 0.875;
+        const receiverFrameEdge = width - senderFrameEdge;
+        streamLeft = senderFrameEdge;
+        streamGap = receiverFrameEdge - senderFrameEdge;
+        const bend = (center - senderScreenEdge) * 0.56;
         const lineHeight = Math.min(23, height * 0.072);
 
-        [[0, leftEdge], [rightEdge, width], [leftEdge, rightEdge]].forEach(([start, end], index) => {
+        const clipBounds = [[0, senderScreenEdge], [receiverScreenEdge, width], [senderFrameEdge, receiverFrameEdge]];
+        clipBounds.forEach(([start, end], index) => {
             regions[index].setAttribute("x", start);
             regions[index].setAttribute("width", end - start);
             regions[index].setAttribute("height", height);
@@ -438,37 +444,33 @@ if (encryptionDemo) {
             });
             scrambled.replaceChildren(...cipherLabels);
         }
-        streamPitch = streamLength / (cipherLabels.length - 1);
+        const streamPitch = streamLength / (cipherLabels.length - 1);
         cipherWidth = Math.min(cipherFontSize * 0.6, streamPitch * 0.82);
         for (const label of cipherLabels) label.setAttribute("textLength", cipherWidth);
 
         const gap = streamGap;
-        const gapX = fraction => leftEdge + gap * fraction;
+        const gapX = fraction => senderFrameEdge + gap * fraction;
         const exitY = exitSlot.y;
         const rise = exitY - entryY;
         const dipY = exitY + Math.min(rise * 0.62, gap * 0.16);
         const crestY = entryY - Math.min(rise * 0.5, gap * 0.13);
         const readableOrigin = exitRight - exitSlot.length;
         const readableLimit = entryLeft + exitSlot.length;
-        const streamOrigin = Math.min(readableOrigin, leftEdge - cipherWidth);
-        const streamLimit = Math.max(readableLimit, rightEdge + cipherWidth);
+        const streamOrigin = Math.min(readableOrigin, senderFrameEdge - cipherWidth);
+        const streamLimit = Math.max(readableLimit, receiverFrameEdge + cipherWidth);
         streamCurve.setAttribute("d", [
-            `M ${streamOrigin} ${exitY} H ${leftEdge}`,
+            `M ${streamOrigin} ${exitY} H ${senderFrameEdge}`,
             `C ${gapX(0.15)} ${exitY}, ${gapX(0.23)} ${dipY}, ${gapX(0.36)} ${dipY}`,
             `C ${gapX(0.57)} ${dipY}, ${gapX(0.47)} ${crestY}, ${gapX(0.69)} ${crestY}`,
-            `C ${gapX(0.82)} ${crestY}, ${gapX(0.9)} ${entryY}, ${rightEdge} ${entryY}`,
+            `C ${gapX(0.82)} ${crestY}, ${gapX(0.9)} ${entryY}, ${receiverFrameEdge} ${entryY}`,
             `H ${streamLimit}`,
         ].join(" "));
-        const gapStart = leftEdge - streamOrigin;
-        const gapEnd = streamCurve.getTotalLength() - (streamLimit - rightEdge);
-        // Switch whole glyphs at the phone edges instead of slicing them with the clip.
-        const edgePadding = cipherFontSize * 0.2;
-        firstWholeGlyph = gapStart + edgePadding;
-        lastWholeGlyph = gapEnd - cipherWidth - edgePadding;
-        streamStart = gapStart - cipherWidth;
-        const readableGap = exitSlot.curve.getTotalLength() - (leftEdge - readableOrigin) - (readableLimit - rightEdge);
-        streamTimingRun = cipherWidth + readableGap + streamLength;
-        streamPathRun = gapEnd + streamLength - streamStart;
+        streamExit = senderFrameEdge - streamOrigin;
+        streamEntry = streamCurve.getTotalLength() - (streamLimit - receiverFrameEdge);
+        // Match both ends of the symbol stream to the readable letters crossing the glass.
+        const endpoints = [exitSlot, lastDeparture];
+        senderHandoffs = endpoints.map(({ delay, length }) => delay + (senderScreenEdge - exitRight + length) / speed);
+        receiverHandoffs = endpoints.map(({ arrival, length }) => arrival - (entryLeft + length - receiverScreenEdge) / speed);
 
         cycleDuration = previewDuration + lastDeparture.arrival + arrivalDuration;
         positionText();
