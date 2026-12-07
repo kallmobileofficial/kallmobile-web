@@ -13,15 +13,20 @@
         sessionStorage.setItem(visitKey, "true");
 
         const fromMobileMenu = destination === window.location.href && mobile.matches;
-        if ((firstVisit || fromMobileMenu) && !reducedMotion.matches) {
-            root.dataset.menuPageTransition = "in";
+        if (!reducedMotion.matches) {
+            if (fromMobileMenu) root.dataset.menuPageTransition = "in";
+            else if (firstVisit) root.dataset.menuPageTransition = "opening";
         }
     } catch {
         // Navigation works when storage is unavailable.
     }
 
     root.addEventListener("animationend", (event) => {
-        if (event.animationName === "menu-page-reveal" && event.target.matches("body > main") && root.dataset.menuPageTransition === "in") {
+        if (event.animationName !== "menu-page-reveal") return;
+        const transition = root.dataset.menuPageTransition;
+        const finished = transition === "in" && event.target.matches("body > main")
+            || transition === "opening" && event.target.matches(".hero[data-opening-reveal]");
+        if (finished) {
             delete root.dataset.menuPageTransition;
         }
     });

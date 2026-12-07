@@ -1335,6 +1335,10 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    html[data-menu-page-transition="opening"] [data-opening-reveal] {
+        animation: menu-page-reveal 420ms ease-out both;
+    }
+
     html[data-menu-page-transition="in"] body > .site-header {
         animation: menu-page-reveal 175ms ease-out 35ms both;
     }
