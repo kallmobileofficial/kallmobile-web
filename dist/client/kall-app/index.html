@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../home.css?v=mobile-menu-stability">
     <link rel="stylesheet" href="../brand-orbs.css?v=privacy-dots">
-    <link rel="stylesheet" href="./kall-app.css?v=center-world-eyebrow">
+    <link rel="stylesheet" href="./kall-app.css?v=encryption-adjacent-sections">
     <link rel="icon" type="image/png" href="../favicon.png?v=tab-k-mark-v3">
     <script src="../vercel-insights.js" defer></script>
 </head>
@@ -183,57 +183,63 @@
         </section>
 
         <section class="story-sections" aria-label="Why Kall">
-            <section class="story-section story-section-username" aria-labelledby="username-story-title">
-                <div class="story-copy" data-scroll-reveal>
-                    <p class="eyebrow">Your account, your way</p>
-                    <h2 class="display-heading" id="username-story-title">Only a username. That’s all you need.</h2>
-                    <p>No email address. No phone number. Just choose a username and get started.</p>
-                </div>
-                <div class="story-visual story-username-visual" aria-hidden="true" data-scroll-reveal data-scroll-reveal-visual>
-                    <div class="story-phone phone-mockup">
-                        <img class="phone-frame" src="../hero-phone-username-matte.png" alt="" loading="lazy">
-                    </div>
-                </div>
-            </section>
-            <section class="story-section story-section-encryption" aria-labelledby="encryption-story-title">
-                <div class="story-copy" data-scroll-reveal>
-                    <h2 class="display-heading" id="encryption-story-title">Private by design</h2>
-                    <p>Only you and your people.</p>
-                </div>
-                <p class="sr-only" id="encryption-description">Kall-to-Kall messages are end-to-end encrypted, keeping the contents of your conversation between you and the people in it.</p>
-                <div class="encryption-demo" aria-hidden="true" data-scroll-reveal data-scroll-reveal-visual>
-                    <div class="encryption-phones">
-                        <div class="encryption-phone">
-                            <img src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+            <div class="encryption-scroll">
+                <div class="encryption-pin">
+                    <section class="story-section story-section-username" aria-labelledby="username-story-title">
+                        <div class="story-copy" data-scroll-reveal>
+                            <p class="eyebrow">Your account, your way</p>
+                            <h2 class="display-heading" id="username-story-title">Only a username. That’s all you need.</h2>
+                            <p>No email address. No phone number. Just choose a username and get started.</p>
                         </div>
-                        <div class="encryption-phone">
-                            <img src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+                        <div class="story-visual story-username-visual" aria-hidden="true" data-scroll-reveal data-scroll-reveal-visual>
+                            <div class="story-phone phone-mockup">
+                                <img class="phone-frame" src="../hero-phone-username-matte.png" alt="" loading="lazy">
+                            </div>
                         </div>
+                    </section>
+                    <div class="story-section story-section-encryption">
+                        <section class="encryption-scene" aria-labelledby="encryption-story-title">
+                            <div class="story-copy" data-scroll-reveal>
+                                <h2 class="display-heading" id="encryption-story-title">Private by design</h2>
+                                <p>Only you and your people.</p>
+                            </div>
+                            <p class="sr-only" id="encryption-description">Kall-to-Kall messages are end-to-end encrypted, keeping the contents of your conversation between you and the people in it.</p>
+                            <div class="encryption-demo" aria-hidden="true" data-scroll-reveal data-scroll-reveal-visual>
+                                <div class="encryption-phones">
+                                    <div class="encryption-phone">
+                                        <img src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+                                    </div>
+                                    <div class="encryption-phone">
+                                        <img src="../hero-phone-username-matte.png" alt="" width="1024" height="1536" loading="lazy">
+                                    </div>
+                                </div>
+                                <svg class="encryption-ticker" focusable="false">
+                                    <defs>
+                                        <clipPath id="encryption-screens"><rect></rect><rect></rect></clipPath>
+                                        <clipPath id="encryption-gap"><rect></rect></clipPath>
+                                    </defs>
+                                    <g class="encryption-readable" clip-path="url(#encryption-screens)"></g>
+                                    <g class="encryption-scrambled" clip-path="url(#encryption-gap)"></g>
+                                </svg>
+                                <span class="encryption-message">Kall-to-Kall messages are end-to-end encrypted.</span>
+                            </div>
+                        </section>
                     </div>
-                    <svg class="encryption-ticker" focusable="false">
-                        <defs>
-                            <clipPath id="encryption-screens"><rect></rect><rect></rect></clipPath>
-                            <clipPath id="encryption-gap"><rect></rect></clipPath>
-                        </defs>
-                        <g class="encryption-readable" clip-path="url(#encryption-screens)"></g>
-                        <g class="encryption-scrambled" clip-path="url(#encryption-gap)"></g>
-                    </svg>
-                    <span class="encryption-message">Kall-to-Kall messages are end-to-end encrypted.</span>
+                    <section class="story-section story-section-browser" aria-labelledby="browser-story-title">
+                        <div class="story-copy" data-scroll-reveal data-reveal-after-transfer>
+                            <p class="eyebrow">A browser is enough</p>
+                            <h2 class="display-heading" id="browser-story-title">Chat from your browser.</h2>
+                            <p>Open Kall on the web and stay in touch from your computer. Your username gets you started—no phone-based QR setup required.</p>
+                        </div>
+                        <div class="story-visual story-devices" aria-hidden="true" data-scroll-reveal data-scroll-reveal-visual>
+                            <img class="device-remote" src="../kall-tv-remote.png" alt="">
+                            <img class="device-macbook" src="../kall-macbook-overhead.png" alt="">
+                            <img class="device-ipad" src="../kall-ipad-overhead.png" alt="">
+                            <img class="device-watch" src="../kall-apple-watch.png" alt="">
+                        </div>
+                    </section>
                 </div>
-            </section>
-            <section class="story-section story-section-browser" aria-labelledby="browser-story-title">
-                <div class="story-copy" data-scroll-reveal>
-                    <p class="eyebrow">A browser is enough</p>
-                    <h2 class="display-heading" id="browser-story-title">Chat from your browser.</h2>
-                    <p>Open Kall on the web and stay in touch from your computer. Your username gets you started—no phone-based QR setup required.</p>
-                </div>
-                <div class="story-visual story-devices" aria-hidden="true" data-scroll-reveal data-scroll-reveal-visual>
-                    <img class="device-remote" src="../kall-tv-remote.png" alt="">
-                    <img class="device-macbook" src="../kall-macbook-overhead.png" alt="">
-                    <img class="device-ipad" src="../kall-ipad-overhead.png" alt="">
-                    <img class="device-watch" src="../kall-apple-watch.png" alt="">
-                </div>
-            </section>
+            </div>
             <section class="story-section story-section-number" aria-labelledby="number-story-title">
                 <div class="story-copy" data-scroll-reveal>
                     <h2 class="display-heading" id="number-story-title">Keep your personal number private.</h2>
@@ -334,6 +340,6 @@
     </footer>
     <script src="./world-land.js" defer></script>
     <script src="../brand-orbs.js?v=1" defer></script>
-    <script src="./kall-app.js?v=mobile-menu-stability" defer></script>
+    <script src="./kall-app.js?v=encryption-adjacent-sections" defer></script>
 </body>
 </html>

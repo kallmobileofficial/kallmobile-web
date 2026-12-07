@@ -49,40 +49,59 @@ if (menuButton && appNav) {
 }
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const scrollRevealElements = document.querySelectorAll("[data-scroll-reveal]");
+const encryptionScrollTrack = document.querySelector(".encryption-scroll");
 
 if (scrollRevealElements.length && !reducedMotion.matches && "IntersectionObserver" in window) {
     const viewportHeight = document.documentElement.clientHeight;
     const revealInset = Math.min(112, Math.round(viewportHeight * 0.2));
     const revealByTrigger = new Map();
     const waitingVisuals = new Map();
-    const revealObserver = new IntersectionObserver((entries) => {
-        for (const { target, isIntersecting } of entries) {
-            const element = revealByTrigger.get(target);
-            if (!isIntersecting || !element) continue;
+    const waitingForTransfer = new Set();
+    const revealTarget = (target) => {
+        const element = revealByTrigger.get(target);
+        if (!element) return;
 
-            revealObserver.unobserve(target);
-            revealByTrigger.delete(target);
+        if (element.hasAttribute("data-reveal-after-transfer") && encryptionScrollTrack
+            && !reducedMotion.matches && !encryptionScrollTrack.classList.contains("has-completed-transfer")) {
+            waitingForTransfer.add(target);
+            return;
+        }
+        waitingForTransfer.delete(target);
+        revealObserver.unobserve(target);
+        revealByTrigger.delete(target);
 
-            if (element.hasAttribute("data-scroll-reveal-visual")) {
-                const copy = element.parentElement.querySelector(":scope > [data-scroll-reveal]:not([data-scroll-reveal-visual])");
-                if (copy?.dataset.scrollReveal === "pending") {
-                    waitingVisuals.set(copy, element);
-                    continue;
-                }
-            }
-
-            element.dataset.scrollReveal = "revealed";
-            const visual = waitingVisuals.get(element);
-            if (visual) {
-                visual.dataset.scrollReveal = "revealed";
-                waitingVisuals.delete(element);
+        if (element.hasAttribute("data-scroll-reveal-visual")) {
+            const copy = element.closest("section")?.querySelector("[data-scroll-reveal]:not([data-scroll-reveal-visual])");
+            if (copy?.dataset.scrollReveal === "pending") {
+                waitingVisuals.set(copy, element);
+                return;
             }
         }
+
+        element.dataset.scrollReveal = "revealed";
+        const visual = waitingVisuals.get(element);
+        if (visual) {
+            visual.dataset.scrollReveal = "revealed";
+            waitingVisuals.delete(element);
+        }
+    };
+    const revealObserver = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+            if (isIntersecting) revealTarget(target);
+            else waitingForTransfer.delete(target);
+        }
     }, { rootMargin: `0px 0px -${revealInset}px 0px` });
+    encryptionScrollTrack?.addEventListener("transfercomplete", () => {
+        waitingForTransfer.forEach(revealTarget);
+    }, { once: true });
+    reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) waitingForTransfer.forEach(revealTarget);
+    });
 
     for (const element of scrollRevealElements) {
         const trigger = element.querySelector(".display-heading, .world-globe") ?? element;
-        if (trigger.getBoundingClientRect().top < viewportHeight - revealInset) continue;
+        const waitsForTransfer = encryptionScrollTrack && element.hasAttribute("data-reveal-after-transfer");
+        if (!waitsForTransfer && trigger.getBoundingClientRect().top < viewportHeight - revealInset) continue;
         revealByTrigger.set(trigger, element);
     }
     for (const [trigger, element] of revealByTrigger) {
@@ -130,6 +149,8 @@ if (phonePrivacyToggle && demoPhoneRow) {
 const encryptionDemo = document.querySelector(".encryption-demo");
 
 if (encryptionDemo) {
+    const scrollTrack = encryptionDemo.closest(".encryption-scroll");
+    const pinnedScene = scrollTrack?.querySelector(".encryption-pin");
     const ticker = encryptionDemo.querySelector(".encryption-ticker");
     const definitions = ticker.querySelector("defs");
     const sender = encryptionDemo.querySelector(".encryption-phone");
@@ -261,8 +282,42 @@ if (encryptionDemo) {
         frame = requestAnimationFrame(moveText);
     };
 
+    const renderScrollFrame = () => {
+        frame = undefined;
+        if (reducedMotion.matches || !cycleDuration) return;
+
+        const { top, height } = scrollTrack.getBoundingClientRect();
+        const distance = height - pinnedScene.getBoundingClientRect().height;
+        if (distance <= 0) return;
+
+        const pinTop = parseFloat(getComputedStyle(pinnedScene).top);
+        const progress = Math.max(0, Math.min(1, (pinTop - top) / distance));
+        // Hold the readable message on each phone briefly at the ends of the scroll range.
+        const transfer = Math.max(0, Math.min(1, (progress - 0.1) / 0.8));
+        const nextElapsed = previewDuration - 1 + transfer * (cycleDuration - previewDuration - arrivalDuration + 2);
+        if (elapsed !== nextElapsed) {
+            elapsed = nextElapsed;
+            positionText();
+        }
+
+        if (transfer === 1 && !scrollTrack.classList.contains("has-completed-transfer")) {
+            scrollTrack.classList.add("has-completed-transfer");
+            scrollTrack.dispatchEvent(new Event("transfercomplete"));
+        }
+    };
+
+    const queueScrollFrame = () => {
+        if (frame === undefined && !reducedMotion.matches) frame = requestAnimationFrame(renderScrollFrame);
+    };
+
     const syncPlayback = () => {
         cancelAnimationFrame(frame);
+        frame = undefined;
+        if (pinnedScene) {
+            queueScrollFrame();
+            return;
+        }
+
         previousFrame = undefined;
         if (visible && cycleDuration && !reducedMotion.matches) {
             frame = requestAnimationFrame(moveText);
@@ -421,17 +476,43 @@ if (encryptionDemo) {
         syncPlayback();
     };
 
-    const routeObserver = new ResizeObserver(layout);
-    routeObserver.observe(encryptionDemo);
+    const scene = encryptionDemo.closest(".encryption-scene");
+    const syncPinLayout = () => {
+        const { top, height } = scene.getBoundingClientRect();
+        const inset = top - pinnedScene.getBoundingClientRect().top;
+        scrollTrack.style.setProperty("--encryption-scene-height", `${height}px`);
+        scrollTrack.style.setProperty("--encryption-scene-inset", `${inset}px`);
+        queueScrollFrame();
+    };
 
-    const visibilityObserver = new IntersectionObserver(([entry]) => {
-        const canFit = entry.boundingClientRect.height <= (entry.rootBounds?.height ?? Infinity);
-        const startThreshold = canFit ? 0.98 : 0.5;
-        hasStarted ||= entry.intersectionRatio >= startThreshold;
-        visible = hasStarted && entry.intersectionRatio >= 0.2;
-        syncPlayback();
-    }, { threshold: [0.2, 0.5, 0.98] });
-    visibilityObserver.observe(encryptionDemo);
+    if (pinnedScene && scene) {
+        scrollTrack.classList.add("is-scroll-driven");
+        syncPinLayout();
+        window.addEventListener("scroll", queueScrollFrame, { passive: true });
+        window.addEventListener("resize", syncPinLayout);
+    }
+
+    const routeObserver = new ResizeObserver((entries) => {
+        if (entries.some(({ target }) => target === encryptionDemo)) layout();
+        if (entries.some(({ target }) => target !== encryptionDemo)) syncPinLayout();
+    });
+    routeObserver.observe(encryptionDemo);
+    if (pinnedScene && scene) {
+        routeObserver.observe(scene, { box: "border-box" });
+        routeObserver.observe(scene.parentElement, { box: "border-box" });
+        routeObserver.observe(pinnedScene.querySelector(".story-section-username"), { box: "border-box" });
+    }
+
+    if (!pinnedScene) {
+        const visibilityObserver = new IntersectionObserver(([entry]) => {
+            const canFit = entry.boundingClientRect.height <= (entry.rootBounds?.height ?? Infinity);
+            const startThreshold = canFit ? 0.98 : 0.5;
+            hasStarted ||= entry.intersectionRatio >= startThreshold;
+            visible = hasStarted && entry.intersectionRatio >= 0.2;
+            syncPlayback();
+        }, { threshold: [0.2, 0.5, 0.98] });
+        visibilityObserver.observe(encryptionDemo);
+    }
     reducedMotion.addEventListener("change", syncPlayback);
     document.fonts.ready.then(layout);
 }

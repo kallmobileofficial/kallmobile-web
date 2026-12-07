@@ -939,7 +939,7 @@ input:focus-visible,
 }
 
 .story-sections {
-    overflow: hidden;
+    overflow: clip;
 }
 
 .story-section {
@@ -1319,14 +1319,63 @@ input:focus-visible,
 .story-section-username { --story-color: var(--pink); }
 .story-section.story-section-encryption {
     --story-color: var(--orange);
+    --encryption-layout-gap: clamp(1.75rem, 4vw, 3.25rem);
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    gap: clamp(1.75rem, 4vw, 3.25rem);
+    gap: var(--encryption-layout-gap);
     text-align: center;
 }
 
-.story-section-encryption .story-copy > p:not(.eyebrow) {
+.story-section-encryption > .story-copy > p:not(.eyebrow),
+.encryption-scene .story-copy > p:not(.eyebrow) {
     margin-inline: auto;
+}
+
+.encryption-scene {
+    width: 100%;
+    --encryption-divider-gap: clamp(2.75rem, 8vw, 5.5rem);
+    display: grid;
+    place-items: center;
+    gap: var(--encryption-layout-gap);
+    padding-bottom: var(--encryption-divider-gap);
+    border-bottom: 1px solid var(--line);
+}
+
+.encryption-pin > .story-section-encryption {
+    padding-bottom: 0;
+}
+
+.encryption-pin > .story-section-browser {
+    border-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .encryption-scroll.is-scroll-driven {
+        --encryption-nav-clearance: 6rem;
+        --encryption-scene-top: var(--encryption-nav-clearance);
+    }
+
+    .encryption-scroll.is-scroll-driven::after {
+        display: block;
+        height: clamp(23rem, 75svh, 42rem);
+        content: "";
+    }
+
+    .is-scroll-driven > .encryption-pin {
+        position: sticky;
+        top: calc(var(--encryption-scene-top) - var(--encryption-scene-inset, 0px));
+    }
+}
+
+@media (max-width: 540px) and (prefers-reduced-motion: no-preference) {
+    .encryption-scroll.is-scroll-driven {
+        /* Keep the divider in view when a shorter screen can't fit the centered scene. */
+        --encryption-scene-top: clamp(var(--encryption-nav-clearance), calc(88svh - var(--encryption-scene-height, 52svh)), 36svh);
+    }
+
+    .encryption-scroll.is-scroll-driven::after {
+        height: clamp(15rem, 55svh, 26rem);
+    }
 }
 
 .encryption-demo {
@@ -1433,6 +1482,13 @@ input:focus-visible,
     .encryption-demo {
         --encryption-phone-share: 37%;
         margin-block: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .is-scroll-driven .encryption-demo {
+        --encryption-heading-space: clamp(8rem, 18svh, 11rem);
+        max-width: max(10rem, calc((100svh - var(--encryption-nav-clearance) - var(--encryption-heading-space) - var(--encryption-divider-gap)) / 0.555));
     }
 }
 
