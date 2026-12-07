@@ -1567,7 +1567,6 @@ summary:focus-visible {
 .mobile-home .hero .hero-plan-link {
     background-color: var(--white);
     color: var(--ink);
-    transition: background-color 180ms ease;
 }
 
 .mobile-home .hero .button-light {
@@ -1611,15 +1610,30 @@ summary:focus-visible {
     opacity: 0.7;
 }
 
-@media (hover: hover) {
-    .mobile-home .hero .hero-plan-link:is(:hover, :focus-visible) {
-        background-color: var(--teal);
-        transform: none;
-    }
+.mobile-home .button-dark:where(:not(.hero-plan-link)):hover {
+    background: var(--teal);
 }
 
-.mobile-home .button-dark:hover {
-    background: var(--teal);
+.mobile-home :is(.hero .hero-plan-link, #coverage-form .zip-form-row button) {
+    --action-hover-surface: color-mix(in srgb, var(--brand-charcoal) 8%, var(--paper));
+    transform: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.mobile-home :is(.hero .hero-plan-link, #coverage-form .zip-form-row button):is(:active, :focus-visible) {
+    background-color: var(--action-hover-surface);
+    color: var(--ink);
+}
+
+.mobile-home .hero .hero-plan-link:focus-visible {
+    outline-color: var(--white);
+}
+
+@media (hover: hover) {
+    .mobile-home :is(.hero .hero-plan-link, #coverage-form .zip-form-row button):hover {
+        background-color: var(--action-hover-surface);
+        color: var(--ink);
+    }
 }
 
 .help-contact {
